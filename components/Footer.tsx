@@ -22,6 +22,7 @@ const Footer: React.FC = () => {
     { name: "About Us", href: "/about" },
     { name: "Blog", href: "/blog" },
     { name: "Contact Us", href: "/contact" },
+    { name: "Sitemap", href: "/sitemap" },
     { name: "Privacy Policy", href: "/privacy" },
     { name: "Terms & Conditions", href: "/terms" }
   ];
