@@ -70,7 +70,7 @@ const AboutPage: React.FC = () => {
   return (
     <div className="bg-white overflow-hidden">
       {/* HERO */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#0b0e24] via-[#141838] to-[#1e2259] py-20 lg:py-28">
+      <section className="py-12 sm:py-16 lg:py-20 relative overflow-hidden bg-gradient-to-br from-[#0b0e24] via-[#141838] to-[#1e2259]">
         <div className="absolute top-0 left-0 w-[500px] h-[500px] bg-[#f59e0b]/5 blur-3xl rounded-full -translate-x-1/2 -translate-y-1/2 pointer-events-none" />
         <div className="absolute bottom-0 right-0 w-[400px] h-[400px] bg-[#f59e0b]/5 blur-3xl rounded-full translate-x-1/3 translate-y-1/3 pointer-events-none" />
 
@@ -124,7 +124,7 @@ const AboutPage: React.FC = () => {
       </section>
 
       {/* STATS */}
-      <section className="py-12 sm:py-16 bg-gray-50">
+      <section className="py-12 sm:py-16 lg:py-20 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
             {stats.map((stat, i) => (
@@ -142,7 +142,7 @@ const AboutPage: React.FC = () => {
       </section>
 
       {/* STORY + VALUES */}
-      <section className="py-20">
+      <section className="py-12 sm:py-16 lg:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="grid lg:grid-cols-2 gap-16 items-start">
             {/* LEFT - Story */}
@@ -198,7 +198,7 @@ const AboutPage: React.FC = () => {
       </section>
 
       {/* TESTIMONIALS */}
-      <section className="py-20 bg-gradient-to-br from-[#0b0e24] via-[#141838] to-[#1e2259]">
+      <section className="py-12 sm:py-16 lg:py-20 bg-gradient-to-br from-[#0b0e24] via-[#141838] to-[#1e2259]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="text-center mb-14">
             <div className="inline-flex items-center gap-2 bg-white/5 border border-white/10 px-4 py-2 rounded-lg mb-4">
@@ -232,7 +232,7 @@ const AboutPage: React.FC = () => {
       </section>
 
       {/* CTA */}
-      <section className="py-20 bg-white">
+      <section className="py-12 sm:py-16 lg:py-20 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center">
           <div className="bg-gradient-to-br from-[#0b0e24] via-[#141838] to-[#1e2259] rounded-2xl p-10 sm:p-14 shadow-xl">
             <h2 className="text-3xl sm:text-4xl font-black text-white mb-4">

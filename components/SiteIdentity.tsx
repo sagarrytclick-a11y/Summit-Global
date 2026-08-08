@@ -4,7 +4,7 @@ import SITE_IDENTITY from '../app/config/site_identity';
 
 const SiteIdentity: React.FC = () => {
   return (
-    <div className="bg-linear-to-r from-blue-900 to-blue-800 text-white py-16 px-4">
+    <div className="bg-linear-to-r from-blue-900 to-blue-800 text-white py-12 sm:py-16 lg:py-20 px-4">
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-12">
           {/* Logo and Company Name */}

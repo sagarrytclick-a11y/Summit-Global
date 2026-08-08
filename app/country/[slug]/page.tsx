@@ -98,7 +98,7 @@ const CountrySlugPage: React.FC = () => {
       <div className="min-h-screen bg-slate-50">
         <div className="animate-pulse">
           <div className="bg-slate-300 h-96" />
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
             <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
               {[...Array(3)].map((_, i) => (
                 <div key={i} className="bg-white rounded-3xl overflow-hidden border border-slate-200">
@@ -158,7 +158,7 @@ const CountrySlugPage: React.FC = () => {
           <div className="absolute inset-0 bg-gradient-to-r from-blue-950/90 via-blue-900/80 to-blue-600/70"></div>
         </div>
 
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
           <Link
             href="/colleges/mbbs-abroad"
             className="inline-flex items-center gap-2 text-white/90 hover:text-white mb-10 transition-all"
@@ -225,7 +225,7 @@ const CountrySlugPage: React.FC = () => {
       </section>
 
       {/* COLLEGES */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+      <section className="py-12 sm:py-16 lg:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between mb-10 flex-wrap gap-4">
           <div>
             <p className="text-blue-600 font-semibold uppercase tracking-wider mb-2">
@@ -486,7 +486,7 @@ const CountrySlugPage: React.FC = () => {
       </section>
 
       {/* WHY STUDY */}
-      <section className="bg-white py-20">
+      <section className="py-12 sm:py-16 lg:py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-14">
             <p className="text-blue-600 font-semibold uppercase tracking-wider mb-3">

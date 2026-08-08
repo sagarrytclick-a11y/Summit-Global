@@ -140,7 +140,7 @@ const BtechPage: React.FC = () => {
     <div className="min-h-screen bg-white">
       
       {/* HERO SECTION */}
-      <section className="relative bg-gradient-to-br from-[#0b0e24] via-[#141838] to-[#1e2259] py-20 lg:py-24 text-white overflow-hidden">
+      <section className="py-12 sm:py-16 lg:py-20 relative bg-gradient-to-br from-[#0b0e24] via-[#141838] to-[#1e2259] text-white overflow-hidden">
         <div className="absolute top-0 left-0 w-[500px] h-[500px] bg-[#009edb]/10 blur-3xl rounded-full -translate-x-1/2 -translate-y-1/2 pointer-events-none" />
         <div className="absolute bottom-0 right-0 w-[400px] h-[400px] bg-[#f59e0b]/5 blur-3xl rounded-full translate-x-1/3 translate-y-1/3 pointer-events-none" />
 
@@ -231,7 +231,7 @@ const BtechPage: React.FC = () => {
       </section>
 
       {/* STEP CARDS */}
-      <section className="bg-gray-50 py-14">
+      <section className="py-12 sm:py-16 lg:py-20 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {[
@@ -273,7 +273,7 @@ const BtechPage: React.FC = () => {
       </section>
 
       {/* MAIN CONTENT (DIRECTORY & CARDS) */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-16">
+      <section className="py-12 sm:py-16 lg:py-20 max-w-7xl mx-auto px-4 sm:px-6">
         
         {/* Header & Integrated Search Box */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8 pb-6 border-b border-gray-100">

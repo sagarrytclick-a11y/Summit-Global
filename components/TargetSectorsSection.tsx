@@ -38,7 +38,7 @@ const TargetSectorsSection: React.FC = () => {
   ];
 
   return (
-    <section className="relative py-20 bg-white overflow-hidden">
+    <section className="py-12 sm:py-16 lg:py-20 relative bg-white overflow-hidden">
       <div className="absolute inset-0 bg-[linear-gradient(to_bottom,#ffffff,#f8fafc)]" />
       <div className="absolute top-10 left-1/2 -translate-x-1/2 w-[500px] h-[250px] bg-blue-100 blur-3xl opacity-40 rounded-lg pointer-events-none" />
 

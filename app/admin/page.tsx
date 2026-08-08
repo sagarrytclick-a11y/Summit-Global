@@ -1,5 +1,6 @@
 "use client";
-import React, { useState, useEffect } from 'react';
+
+import React, { useEffect, useState } from "react";
 import {
   FaUsers,
   FaChartBar,
@@ -7,17 +8,14 @@ import {
   FaEnvelope,
   FaGraduationCap,
   FaSearch,
-  FaFilter,
   FaEdit,
   FaEye,
-  FaCalendarAlt,
-  FaChartLine,
-  FaUserCheck,
   FaClock,
   FaCheckCircle,
   FaTrash,
-} from 'react-icons/fa';
-import AuthWrapper from './components/AuthWrapper';
+  FaCalendarDay,
+} from "react-icons/fa";
+import AuthWrapper from "./components/AuthWrapper";
 
 interface Enquiry {
   _id: string;
@@ -26,7 +24,7 @@ interface Enquiry {
   mobile: string;
   courseInterest: string;
   neetScore: string;
-  status: 'new' | 'contacted' | 'in-progress' | 'closed';
+  status: "new" | "contacted" | "in-progress" | "closed";
   notes: string;
   createdAt: string;
   updatedAt: string;
@@ -42,33 +40,52 @@ interface Stats {
   recentEnquiries: Enquiry[];
 }
 
+const statusStyles: Record<string, string> = {
+  new: "bg-sky-500/15 text-sky-300 border-sky-500/30",
+  contacted: "bg-amber-500/15 text-amber-300 border-amber-500/30",
+  "in-progress": "bg-violet-500/15 text-violet-300 border-violet-500/30",
+  closed: "bg-emerald-500/15 text-emerald-300 border-emerald-500/30",
+};
+
 const AdminPanel: React.FC = () => {
   const [enquiries, setEnquiries] = useState<Enquiry[]>([]);
   const [stats, setStats] = useState<Stats | null>(null);
   const [loading, setLoading] = useState(true);
-  const [search, setSearch] = useState('');
-  const [statusFilter, setStatusFilter] = useState('all');
+  const [search, setSearch] = useState("");
+  const [debouncedSearch, setDebouncedSearch] = useState("");
+  const [statusFilter, setStatusFilter] = useState("all");
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
+  const [totalResults, setTotalResults] = useState(0);
   const [selectedEnquiry, setSelectedEnquiry] = useState<Enquiry | null>(null);
   const [showDetails, setShowDetails] = useState(false);
   const [editingNotes, setEditingNotes] = useState(false);
-  const [notes, setNotes] = useState('');
+  const [notes, setNotes] = useState("");
 
   const enquiriesPerPage = 10;
 
   useEffect(() => {
+    const timer = setTimeout(() => setDebouncedSearch(search), 350);
+    return () => clearTimeout(timer);
+  }, [search]);
+
+  useEffect(() => {
     fetchStats();
     fetchEnquiries();
-  }, [currentPage, statusFilter, search]);
+  }, [currentPage, statusFilter, debouncedSearch]);
 
   const fetchStats = async () => {
     try {
-      const response = await fetch('/api/admin/stats');
+      const response = await fetch("/api/admin/stats", { credentials: "include" });
       const data = await response.json();
+      if (!response.ok) {
+        setStats(null);
+        return;
+      }
       setStats(data);
     } catch (error) {
-      console.error('Error fetching stats:', error);
+      console.error("Error fetching stats:", error);
+      setStats(null);
     }
   };
 
@@ -78,17 +95,23 @@ const AdminPanel: React.FC = () => {
       const params = new URLSearchParams({
         page: currentPage.toString(),
         limit: enquiriesPerPage.toString(),
-        ...(statusFilter !== 'all' && { status: statusFilter }),
-        ...(search && { search }),
+        ...(statusFilter !== "all" && { status: statusFilter }),
+        ...(debouncedSearch && { search: debouncedSearch }),
       });
 
-      const response = await fetch(`/api/admin/enquiries?${params}`);
+      const response = await fetch(`/api/admin/enquiries?${params}`, {
+        credentials: "include",
+      });
       const data = await response.json();
-      
-      setEnquiries(data.enquiries);
-      setTotalPages(data.pagination.pages);
+
+      setEnquiries(Array.isArray(data.enquiries) ? data.enquiries : []);
+      setTotalPages(data.pagination?.pages || 1);
+      setTotalResults(data.pagination?.total || 0);
     } catch (error) {
-      console.error('Error fetching enquiries:', error);
+      console.error("Error fetching enquiries:", error);
+      setEnquiries([]);
+      setTotalPages(1);
+      setTotalResults(0);
     } finally {
       setLoading(false);
     }
@@ -96,11 +119,10 @@ const AdminPanel: React.FC = () => {
 
   const updateEnquiryStatus = async (id: string, status: string) => {
     try {
-      const response = await fetch('/api/admin/enquiries', {
-        method: 'PUT',
-        headers: {
-          'Content-Type': 'application/json',
-        },
+      const response = await fetch("/api/admin/enquiries", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
         body: JSON.stringify({ id, status }),
       });
 
@@ -109,7 +131,7 @@ const AdminPanel: React.FC = () => {
         fetchStats();
       }
     } catch (error) {
-      console.error('Error updating status:', error);
+      console.error("Error updating status:", error);
     }
   };
 
@@ -117,11 +139,10 @@ const AdminPanel: React.FC = () => {
     if (!selectedEnquiry) return;
 
     try {
-      const response = await fetch('/api/admin/enquiries', {
-        method: 'PUT',
-        headers: {
-          'Content-Type': 'application/json',
-        },
+      const response = await fetch("/api/admin/enquiries", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
         body: JSON.stringify({ id: selectedEnquiry._id, notes }),
       });
 
@@ -131,18 +152,17 @@ const AdminPanel: React.FC = () => {
         setSelectedEnquiry({ ...selectedEnquiry, notes });
       }
     } catch (error) {
-      console.error('Error updating notes:', error);
+      console.error("Error updating notes:", error);
     }
   };
 
   const deleteEnquiry = async (id: string) => {
-    if (!confirm('Are you sure you want to delete this enquiry? This action cannot be undone.')) {
-      return;
-    }
+    if (!confirm("Delete this enquiry? This cannot be undone.")) return;
 
     try {
       const response = await fetch(`/api/admin/enquiries?id=${id}`, {
-        method: 'DELETE',
+        method: "DELETE",
+        credentials: "include",
       });
 
       if (response.ok) {
@@ -154,400 +174,373 @@ const AdminPanel: React.FC = () => {
         }
       }
     } catch (error) {
-      console.error('Error deleting enquiry:', error);
+      console.error("Error deleting enquiry:", error);
     }
   };
 
-  const getStatusColor = (status: string) => {
-    switch (status) {
-      case 'new':
-        return 'bg-blue-100 text-blue-800';
-      case 'contacted':
-        return 'bg-yellow-100 text-yellow-800';
-      case 'in-progress':
-        return 'bg-purple-100 text-purple-800';
-      case 'closed':
-        return 'bg-green-100 text-green-800';
-      default:
-        return 'bg-gray-100 text-gray-800';
-    }
-  };
-
-  const getStatusIcon = (status: string) => {
-    switch (status) {
-      case 'new':
-        return <FaUsers className="text-blue-600" />;
-      case 'contacted':
-        return <FaPhone className="text-yellow-600" />;
-      case 'in-progress':
-        return <FaClock className="text-purple-600" />;
-      case 'closed':
-        return <FaCheckCircle className="text-green-600" />;
-      default:
-        return <FaUsers className="text-gray-600" />;
-    }
-  };
-
-  if (loading && enquiries.length === 0) {
-    return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
-      </div>
-    );
-  }
+  const statCards = [
+    {
+      label: "Total Enquiries",
+      value: stats?.totalEnquiries ?? "—",
+      icon: FaUsers,
+      accent: "text-[#f59e0b]",
+      glow: "bg-[#f59e0b]/10",
+    },
+    {
+      label: "Today",
+      value: stats?.todayEnquiries ?? "—",
+      icon: FaCalendarDay,
+      accent: "text-sky-400",
+      glow: "bg-sky-500/10",
+    },
+    {
+      label: "Pending",
+      value: stats?.statusStats?.new ?? 0,
+      icon: FaClock,
+      accent: "text-amber-300",
+      glow: "bg-amber-500/10",
+    },
+    {
+      label: "Resolved",
+      value: stats?.statusStats?.closed ?? 0,
+      icon: FaCheckCircle,
+      accent: "text-emerald-400",
+      glow: "bg-emerald-500/10",
+    },
+  ];
 
   return (
     <AuthWrapper>
-      <div className="min-h-screen bg-[#0F172A] text-[#F1F5F9]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-          {/* Header Section */}
-          <div className="mb-8">
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-              <div>
-                <h1 className="text-3xl font-bold text-[#F8FAFC] mb-2">Dashboard</h1>
-                <p className="text-[#94A3B8] text-sm">
-                  Welcome back! Here's your admin overview
-                </p>
-              </div>
-              <div className="text-right">
-                <div className="text-xs text-[#64748B]">Last updated</div>
-                <div className="text-sm text-[#94A3B8] font-medium">
-                  {new Date().toLocaleString()}
-                </div>
-              </div>
+      <div className="relative min-h-[calc(100vh-4rem)] bg-black text-white">
+        <div className="pointer-events-none absolute inset-0 overflow-hidden">
+          <div className="absolute -top-24 right-0 h-72 w-72 rounded-full bg-[#f59e0b]/10 blur-[100px]" />
+          <div className="absolute bottom-0 left-0 h-64 w-64 rounded-full bg-white/5 blur-[90px]" />
+        </div>
+
+        <div className="relative mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+          <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.28em] text-[#f59e0b]">
+                Overview
+              </p>
+              <h2 className="text-3xl font-semibold tracking-tight">Dashboard</h2>
+              <p className="mt-1 text-sm text-zinc-500">
+                Manage student enquiries and follow-ups
+              </p>
+            </div>
+            <div className="text-left sm:text-right">
+              <p className="text-[11px] uppercase tracking-wider text-zinc-600">Last updated</p>
+              <p className="text-sm text-zinc-400">{new Date().toLocaleString()}</p>
             </div>
           </div>
-          
-          {/* Stats Cards */}
-          {stats && (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-              <div className="bg-[#1E293B] border border-[#334155] rounded-xl p-6 hover:border-[#475569] transition-all hover:shadow-lg hover:shadow-[#0EA5E9]/10">
-                <div className="flex items-center">
-                  <div className="p-3 bg-[#0EA5E9]/20 rounded-lg">
-                    <FaUsers className="text-[#0EA5E9] text-xl" />
+
+          <div className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            {statCards.map((card) => (
+              <div
+                key={card.label}
+                className="rounded-2xl border border-white/10 bg-[#0a0a0a] p-5 transition hover:border-white/20"
+              >
+                <div className="flex items-center gap-4">
+                  <div className={`flex h-11 w-11 items-center justify-center rounded-xl ${card.glow}`}>
+                    <card.icon className={`text-lg ${card.accent}`} />
                   </div>
-                  <div className="ml-4">
-                    <p className="text-xs text-[#94A3B8] uppercase tracking-wider">Total Enquiries</p>
-                    <p className="text-2xl font-bold text-[#F8FAFC]">{stats.totalEnquiries}</p>
+                  <div>
+                    <p className="text-[11px] uppercase tracking-wider text-zinc-500">{card.label}</p>
+                    <p className="mt-1 text-2xl font-semibold tracking-tight">{card.value}</p>
                   </div>
                 </div>
               </div>
+            ))}
+          </div>
 
-              <div className="bg-[#1E293B] border border-[#334155] rounded-xl p-6 hover:border-[#475569] transition-all hover:shadow-lg hover:shadow-[#f59e0b]/10">
-                <div className="flex items-center">
-                  <div className="p-3 bg-[#f59e0b]/20 rounded-lg">
-                    <FaClock className="text-[#f59e0b] text-xl" />
-                  </div>
-                  <div className="ml-4">
-                    <p className="text-xs text-[#94A3B8] uppercase tracking-wider">Pending</p>
-                    <p className="text-2xl font-bold text-[#F8FAFC]">{stats.statusStats?.new || 0}</p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="bg-[#1E293B] border border-[#334155] rounded-xl p-6 hover:border-[#475569] transition-all hover:shadow-lg hover:shadow-[#10B981]/10">
-                <div className="flex items-center">
-                  <div className="p-3 bg-[#10B981]/20 rounded-lg">
-                    <FaCheckCircle className="text-[#10B981] text-xl" />
-                  </div>
-                  <div className="ml-4">
-                    <p className="text-xs text-[#94A3B8] uppercase tracking-wider">Resolved</p>
-                    <p className="text-2xl font-bold text-[#F8FAFC]">{stats.statusStats?.closed || 0}</p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="bg-[#1E293B] border border-[#334155] rounded-xl p-6 hover:border-[#475569] transition-all hover:shadow-lg hover:shadow-[#8B5CF6]/10">
-                <div className="flex items-center">
-                  <div className="p-3 bg-[#8B5CF6]/20 rounded-lg">
-                    <FaChartBar className="text-[#8B5CF6] text-xl" />
-                  </div>
-                  <div className="ml-4">
-                    <p className="text-xs text-[#94A3B8] uppercase tracking-wider">In Progress</p>
-                    <p className="text-2xl font-bold text-[#F8FAFC]">{stats.statusStats?.['in-progress'] || 0}</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          )}
-
-        {/* Filters and Search */}
-          <div className="bg-[#1E293B] border border-[#334155] rounded-xl p-6 mb-6">
-            <div className="flex flex-col lg:flex-row gap-4">
-              <div className="flex-1">
-                <div className="relative">
-                  <FaSearch className="absolute left-3 top-1/2 transform -translate-y-1/2 text-[#64748B]" />
-                  <input
-                    type="text"
-                    placeholder="Search enquiries..."
+          <div className="mb-6 rounded-2xl border border-white/10 bg-[#0a0a0a] p-4 sm:p-5">
+            <div className="flex flex-col gap-3 lg:flex-row">
+              <div className="relative flex-1">
+                <FaSearch className="absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-600 text-sm" />
+                <input
+                  type="text"
+                  placeholder="Search by name, email, phone, course…"
                   value={search}
-                    onChange={(e) => {
-                      setSearch(e.target.value);
-                      setCurrentPage(1);
-                    }}
-                    className="w-full pl-10 pr-4 py-3 bg-[#0F172A] border border-[#334155] rounded-lg text-[#F8FAFC] placeholder-[#64748B] focus:outline-none focus:ring-2 focus:ring-[#0EA5E9] focus:border-transparent transition-colors"
-                  />
-                </div>
-              </div>
-
-              <div className="flex gap-2">
-                <select
-                  value={statusFilter}
                   onChange={(e) => {
-                    setStatusFilter(e.target.value);
+                    setSearch(e.target.value);
                     setCurrentPage(1);
                   }}
-                  className="px-4 py-3 bg-[#0F172A] border border-[#334155] rounded-lg text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-[#0EA5E9] focus:border-transparent transition-colors"
-                >
-                  <option value="all">All Status</option>
-                  <option value="new">New</option>
-                  <option value="contacted">Contacted</option>
-                  <option value="in-progress">In Progress</option>
-                  <option value="closed">Closed</option>
-                </select>
+                  className="w-full rounded-xl border border-white/10 bg-black py-3 pl-10 pr-4 text-sm text-white placeholder:text-zinc-600 outline-none transition focus:border-[#f59e0b]/40 focus:ring-2 focus:ring-[#f59e0b]/15"
+                />
               </div>
+              <select
+                value={statusFilter}
+                onChange={(e) => {
+                  setStatusFilter(e.target.value);
+                  setCurrentPage(1);
+                }}
+                className="rounded-xl border border-white/10 bg-black px-4 py-3 text-sm text-white outline-none transition focus:border-[#f59e0b]/40 focus:ring-2 focus:ring-[#f59e0b]/15"
+              >
+                <option value="all">All Status</option>
+                <option value="new">New</option>
+                <option value="contacted">Contacted</option>
+                <option value="in-progress">In Progress</option>
+                <option value="closed">Closed</option>
+              </select>
             </div>
           </div>
 
-        {/* Enquiries Table */}
-          <div className="bg-[#1E293B] border border-[#334155] rounded-xl overflow-hidden">
-            <div className="px-6 py-4 border-b border-[#334155]">
-              <h2 className="text-lg font-semibold text-[#F8FAFC]">Enquiries</h2>
+          <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#0a0a0a]">
+            <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
+              <div>
+                <h3 className="text-sm font-semibold">Enquiries</h3>
+                <p className="text-xs text-zinc-500">{totalResults} total records</p>
+              </div>
+              {loading && (
+                <div className="h-4 w-4 animate-spin rounded-full border-2 border-white/10 border-t-[#f59e0b]" />
+              )}
             </div>
 
             <div className="overflow-x-auto">
-              <table className="min-w-full divide-y divide-[#334155]">
-                <thead className="bg-[#0F172A]">
-                  <tr>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-[#94A3B8] uppercase tracking-wider">
-                      Name
-                    </th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-[#94A3B8] uppercase tracking-wider">
-                      Contact
-                    </th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-[#94A3B8] uppercase tracking-wider">
-                      Course
-                    </th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-[#94A3B8] uppercase tracking-wider">
-                      Status
-                    </th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-[#94A3B8] uppercase tracking-wider">
-                      Date
-                    </th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-[#94A3B8] uppercase tracking-wider">
-                      Actions
-                    </th>
+              <table className="min-w-full">
+                <thead>
+                  <tr className="border-b border-white/10 text-left text-[11px] uppercase tracking-wider text-zinc-500">
+                    <th className="px-5 py-3 font-medium">Name</th>
+                    <th className="px-5 py-3 font-medium">Contact</th>
+                    <th className="px-5 py-3 font-medium">Course</th>
+                    <th className="px-5 py-3 font-medium">Status</th>
+                    <th className="px-5 py-3 font-medium">Date</th>
+                    <th className="px-5 py-3 font-medium">Actions</th>
                   </tr>
                 </thead>
-              <tbody className="bg-[#1E293B] divide-y divide-[#334155]">
-                {enquiries.map((enquiry) => (
-                  <tr key={enquiry._id} className="hover:bg-[#334155]/50 transition-colors">
-                    <td className="px-6 py-4 whitespace-nowrap">
-                      <div className="text-sm font-medium text-[#F8FAFC]">{enquiry.name}</div>
-                      {enquiry.neetScore && (
-                        <div className="text-xs text-[#94A3B8]">NEET: {enquiry.neetScore}</div>
-                      )}
-                    </td>
-                    <td className="px-6 py-4 whitespace-nowrap">
-                      <div className="text-sm text-[#F8FAFC]">
-                        <div className="flex items-center">
-                          <FaEnvelope className="text-[#64748B] mr-2 text-xs" />
-                          {enquiry.email}
-                        </div>
-                      </div>
-                      {enquiry.mobile && (
-                        <div className="text-sm text-[#94A3B8] flex items-center mt-1">
-                          <FaPhone className="text-[#64748B] mr-2 text-xs" />
-                          {enquiry.mobile}
-                        </div>
-                      )}
-                    </td>
-                    <td className="px-6 py-4 whitespace-nowrap">
-                      <div className="flex items-center">
-                        <FaGraduationCap className="text-[#64748B] mr-2 text-xs" />
-                        <span className="text-sm text-[#F8FAFC]">{enquiry.courseInterest}</span>
-                      </div>
-                    </td>
-                    <td className="px-6 py-4 whitespace-nowrap">
-                      <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${getStatusColor(enquiry.status)}`}>
-                        {getStatusIcon(enquiry.status)}
-                        <span className="ml-1">{enquiry.status}</span>
-                      </span>
-                    </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-[#94A3B8]">
-                      {new Date(enquiry.createdAt).toLocaleDateString()}
-                    </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
-                      <div className="flex items-center space-x-2">
-                        <button
-                          onClick={() => {
-                            setSelectedEnquiry(enquiry);
-                            setNotes(enquiry.notes);
-                            setShowDetails(true);
-                          }}
-                          className="text-[#0EA5E9] hover:text-[#38BDF8] transition-colors"
-                        >
-                          <FaEye />
-                        </button>
-                        <button
-                          onClick={() => deleteEnquiry(enquiry._id)}
-                          className="text-red-500 hover:text-red-400 transition-colors"
-                          title="Delete enquiry"
-                        >
-                          <FaTrash />
-                        </button>
-                        <select
-                          value={enquiry.status}
-                          onChange={(e) => updateEnquiryStatus(enquiry._id, e.target.value)}
-                          className="text-xs bg-[#0F172A] border border-[#334155] rounded px-2 py-1 text-[#F8FAFC] focus:outline-none focus:ring-1 focus:ring-[#0EA5E9]"
-                        >
-                          <option value="new">New</option>
-                          <option value="contacted">Contacted</option>
-                          <option value="in-progress">In Progress</option>
-                          <option value="closed">Closed</option>
-                        </select>
-                      </div>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                <tbody>
+                  {enquiries.length === 0 ? (
+                    <tr>
+                      <td colSpan={6} className="px-5 py-16 text-center">
+                        <FaChartBar className="mx-auto mb-3 text-2xl text-zinc-700" />
+                        <p className="text-sm text-zinc-500">No enquiries found</p>
+                        <p className="mt-1 text-xs text-zinc-600">
+                          New form submissions will appear here
+                        </p>
+                      </td>
+                    </tr>
+                  ) : (
+                    enquiries.map((enquiry) => (
+                      <tr
+                        key={enquiry._id}
+                        className="border-b border-white/5 transition hover:bg-white/[0.03]"
+                      >
+                        <td className="px-5 py-4">
+                          <div className="text-sm font-medium text-white">{enquiry.name}</div>
+                          {enquiry.neetScore && (
+                            <div className="mt-0.5 text-xs text-zinc-500">
+                              NEET: {enquiry.neetScore}
+                            </div>
+                          )}
+                        </td>
+                        <td className="px-5 py-4">
+                          <div className="flex items-center gap-2 text-sm text-zinc-300">
+                            <FaEnvelope className="text-[10px] text-zinc-600" />
+                            {enquiry.email}
+                          </div>
+                          {enquiry.mobile && (
+                            <div className="mt-1 flex items-center gap-2 text-xs text-zinc-500">
+                              <FaPhone className="text-[10px] text-zinc-600" />
+                              {enquiry.mobile}
+                            </div>
+                          )}
+                        </td>
+                        <td className="px-5 py-4">
+                          <div className="flex items-center gap-2 text-sm text-zinc-300">
+                            <FaGraduationCap className="text-zinc-600" />
+                            {enquiry.courseInterest}
+                          </div>
+                        </td>
+                        <td className="px-5 py-4">
+                          <span
+                            className={`inline-flex rounded-full border px-2.5 py-1 text-[11px] font-medium capitalize ${
+                              statusStyles[enquiry.status] || statusStyles.new
+                            }`}
+                          >
+                            {enquiry.status}
+                          </span>
+                        </td>
+                        <td className="px-5 py-4 text-sm text-zinc-500">
+                          {new Date(enquiry.createdAt).toLocaleDateString()}
+                        </td>
+                        <td className="px-5 py-4">
+                          <div className="flex items-center gap-2">
+                            <button
+                              onClick={() => {
+                                setSelectedEnquiry(enquiry);
+                                setNotes(enquiry.notes || "");
+                                setEditingNotes(false);
+                                setShowDetails(true);
+                              }}
+                              className="rounded-lg border border-white/10 p-2 text-zinc-400 transition hover:border-[#f59e0b]/40 hover:text-[#f59e0b]"
+                              title="View"
+                            >
+                              <FaEye className="text-xs" />
+                            </button>
+                            <button
+                              onClick={() => deleteEnquiry(enquiry._id)}
+                              className="rounded-lg border border-white/10 p-2 text-zinc-400 transition hover:border-red-500/40 hover:text-red-400"
+                              title="Delete"
+                            >
+                              <FaTrash className="text-xs" />
+                            </button>
+                            <select
+                              value={enquiry.status}
+                              onChange={(e) =>
+                                updateEnquiryStatus(enquiry._id, e.target.value)
+                              }
+                              className="rounded-lg border border-white/10 bg-black px-2 py-1.5 text-xs text-zinc-300 outline-none focus:border-[#f59e0b]/40"
+                            >
+                              <option value="new">New</option>
+                              <option value="contacted">Contacted</option>
+                              <option value="in-progress">In Progress</option>
+                              <option value="closed">Closed</option>
+                            </select>
+                          </div>
+                        </td>
+                      </tr>
+                    ))
+                  )}
+                </tbody>
+              </table>
+            </div>
 
-          {/* Pagination */}
-          {totalPages > 1 && (
-            <div className="px-6 py-4 border-t border-[#334155]">
-              <div className="flex items-center justify-between">
-                <div className="text-sm text-[#94A3B8]">
-                  Showing {((currentPage - 1) * enquiriesPerPage) + 1} to {Math.min(currentPage * enquiriesPerPage, enquiries.length)} of {enquiries.length} results
-                </div>
-                <div className="flex items-center space-x-2">
+            {totalPages > 1 && (
+              <div className="flex flex-col gap-3 border-t border-white/10 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+                <p className="text-xs text-zinc-500">
+                  Page {currentPage} of {totalPages} · {totalResults} results
+                </p>
+                <div className="flex items-center gap-2">
                   <button
-                    onClick={() => setCurrentPage(currentPage - 1)}
+                    onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
                     disabled={currentPage === 1}
-                    className="px-3 py-1.5 border border-[#334155] rounded-md text-sm text-[#F8FAFC] disabled:opacity-50 disabled:cursor-not-allowed hover:bg-[#334155] transition-colors"
+                    className="rounded-lg border border-white/10 px-3 py-1.5 text-xs text-zinc-300 transition hover:bg-white/5 disabled:cursor-not-allowed disabled:opacity-40"
                   >
                     Previous
                   </button>
-                  <span className="px-3 py-1.5 text-sm text-[#94A3B8]">
-                    Page {currentPage} of {totalPages}
-                  </span>
                   <button
-                    onClick={() => setCurrentPage(currentPage + 1)}
+                    onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
                     disabled={currentPage === totalPages}
-                    className="px-3 py-1.5 border border-[#334155] rounded-md text-sm text-[#F8FAFC] disabled:opacity-50 disabled:cursor-not-allowed hover:bg-[#334155] transition-colors"
+                    className="rounded-lg border border-white/10 px-3 py-1.5 text-xs text-zinc-300 transition hover:bg-white/5 disabled:cursor-not-allowed disabled:opacity-40"
                   >
                     Next
                   </button>
                 </div>
               </div>
-            </div>
-          )}
+            )}
+          </div>
         </div>
       </div>
-         </div>
 
-      {/* Enquiry Details Modal */}
       {showDetails && selectedEnquiry && (
-        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50">
-          <div className="bg-[#1E293B] border border-[#334155] rounded-2xl max-w-2xl w-full mx-4 max-h-[90vh] overflow-y-auto shadow-2xl shadow-black/20">
-            <div className="p-6">
-              <div className="flex items-center justify-between mb-6">
-                <h2 className="text-xl font-bold text-[#F8FAFC]">Enquiry Details</h2>
-                <button
-                  onClick={() => setShowDetails(false)}
-                  className="text-[#64748B] hover:text-[#F8FAFC] transition-colors p-2 hover:bg-[#334155]/10 rounded-lg"
-                >
-                  ✕
-                </button>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
+          <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-white/10 bg-[#0a0a0a] shadow-2xl">
+            <div className="sticky top-0 flex items-center justify-between border-b border-white/10 bg-[#0a0a0a]/95 px-6 py-4 backdrop-blur">
+              <div>
+                <h3 className="text-lg font-semibold">Enquiry Details</h3>
+                <p className="text-xs text-zinc-500">{selectedEnquiry.name}</p>
+              </div>
+              <button
+                onClick={() => setShowDetails(false)}
+                className="rounded-lg border border-white/10 px-3 py-1.5 text-sm text-zinc-400 transition hover:bg-white/5 hover:text-white"
+              >
+                ✕
+              </button>
+            </div>
+
+            <div className="space-y-6 p-6">
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                {[
+                  ["Name", selectedEnquiry.name],
+                  ["Email", selectedEnquiry.email],
+                  ["Mobile", selectedEnquiry.mobile || "Not provided"],
+                  ["Course Interest", selectedEnquiry.courseInterest],
+                  ["NEET Score", selectedEnquiry.neetScore || "Not provided"],
+                ].map(([label, value]) => (
+                  <div key={label}>
+                    <p className="mb-1.5 text-[11px] uppercase tracking-wider text-zinc-500">
+                      {label}
+                    </p>
+                    <p className="rounded-xl border border-white/10 bg-black px-3.5 py-3 text-sm text-zinc-200">
+                      {value}
+                    </p>
+                  </div>
+                ))}
+                <div>
+                  <p className="mb-1.5 text-[11px] uppercase tracking-wider text-zinc-500">
+                    Status
+                  </p>
+                  <span
+                    className={`inline-flex rounded-full border px-3 py-1.5 text-xs font-medium capitalize ${
+                      statusStyles[selectedEnquiry.status] || statusStyles.new
+                    }`}
+                  >
+                    {selectedEnquiry.status}
+                  </span>
+                </div>
               </div>
 
-              <div className="space-y-6">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div>
-                    <label className="block text-sm font-medium text-[#94A3B8] mb-2">Name</label>
-                    <p className="text-sm text-[#F8FAFC] bg-[#0F172A] p-3 rounded-lg border border-[#334155]">{selectedEnquiry.name}</p>
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-[#94A3B8] mb-2">Email</label>
-                    <p className="text-sm text-[#F8FAFC] bg-[#0F172A] p-3 rounded-lg border border-[#334155]">{selectedEnquiry.email}</p>
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-[#94A3B8] mb-2">Mobile</label>
-                    <p className="text-sm text-[#F8FAFC] bg-[#0F172A] p-3 rounded-lg border border-[#334155]">{selectedEnquiry.mobile || 'Not provided'}</p>
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-[#94A3B8] mb-2">Course Interest</label>
-                    <p className="text-sm text-[#F8FAFC] bg-[#0F172A] p-3 rounded-lg border border-[#334155]">{selectedEnquiry.courseInterest}</p>
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-[#94A3B8] mb-2">NEET Score</label>
-                    <p className="text-sm text-[#F8FAFC] bg-[#0F172A] p-3 rounded-lg border border-[#334155]">{selectedEnquiry.neetScore || 'Not provided'}</p>
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-[#94A3B8] mb-2">Status</label>
-                    <span className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-medium ${getStatusColor(selectedEnquiry.status)}`}>
-                      {selectedEnquiry.status}
-                    </span>
-                  </div>
-                </div>
-
-                <div>
-                  <label className="block text-sm font-medium text-[#94A3B8] mb-3">Notes</label>
-                  {editingNotes ? (
-                    <div className="space-y-3">
-                      <textarea
-                        value={notes}
-                        onChange={(e) => setNotes(e.target.value)}
-                        rows={4}
-                        className="w-full bg-[#0F172A] border border-[#334155] rounded-lg px-3 py-3 text-[#F8FAFC] placeholder-[#64748B] focus:outline-none focus:ring-2 focus:ring-[#0EA5E9] focus:border-transparent"
-                        placeholder="Add notes about this enquiry..."
-                      />
-                      <div className="flex justify-end space-x-3">
-                        <button
-                          onClick={() => {
-                            setEditingNotes(false);
-                            setNotes(selectedEnquiry.notes);
-                          }}
-                          className="px-4 py-2 border border-[#334155] rounded-lg text-sm text-[#F8FAFC] hover:bg-[#334155] transition-colors"
-                        >
-                          Cancel
-                        </button>
-                        <button
-                          onClick={updateEnquiryNotes}
-                          className="px-4 py-2 bg-[#0EA5E9] text-white rounded-lg text-sm hover:bg-[#0EA5E9]/90 transition-colors"
-                        >
-                          Save Notes
-                        </button>
-                      </div>
-                    </div>
-                  ) : (
-                    <div className="space-y-3">
-                      <p className="text-sm text-[#F8FAFC] bg-[#0F172A] p-4 rounded-lg border border-[#334155] min-h-20">
-                        {selectedEnquiry.notes || 'No notes added yet.'}
-                      </p>
+              <div>
+                <p className="mb-2 text-[11px] uppercase tracking-wider text-zinc-500">Notes</p>
+                {editingNotes ? (
+                  <div className="space-y-3">
+                    <textarea
+                      value={notes}
+                      onChange={(e) => setNotes(e.target.value)}
+                      rows={4}
+                      className="w-full rounded-xl border border-white/10 bg-black px-3.5 py-3 text-sm text-white outline-none focus:border-[#f59e0b]/40 focus:ring-2 focus:ring-[#f59e0b]/15"
+                      placeholder="Add notes about this enquiry…"
+                    />
+                    <div className="flex justify-end gap-2">
                       <button
-                        onClick={() => setEditingNotes(true)}
-                        className="text-[#0EA5E9] hover:text-[#38BDF8] text-sm font-medium transition-colors"
+                        onClick={() => {
+                          setEditingNotes(false);
+                          setNotes(selectedEnquiry.notes || "");
+                        }}
+                        className="rounded-xl border border-white/10 px-4 py-2 text-sm text-zinc-300 hover:bg-white/5"
                       >
-                        <FaEdit className="inline mr-2" />
-                        Edit Notes
+                        Cancel
+                      </button>
+                      <button
+                        onClick={updateEnquiryNotes}
+                        className="rounded-xl bg-[#f59e0b] px-4 py-2 text-sm font-semibold text-black hover:bg-[#fbbf24]"
+                      >
+                        Save Notes
                       </button>
                     </div>
-                  )}
-                </div>
-
-                <div className="border-t border-[#334155] pt-6">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm text-[#94A3B8]">
-                    <div>
-                      <label className="block font-medium mb-2">Created</label>
-                      <p className="text-[#F8FAFC] bg-[#0F172A] p-3 rounded-lg border border-[#334155]">{new Date(selectedEnquiry.createdAt).toLocaleString()}</p>
-                    </div>
-                    <div>
-                      <label className="block font-medium mb-2">Last Updated</label>
-                      <p className="text-[#F8FAFC] bg-[#0F172A] p-3 rounded-lg border border-[#334155]">{new Date(selectedEnquiry.updatedAt).toLocaleString()}</p>
-                    </div>
                   </div>
+                ) : (
+                  <div className="space-y-3">
+                    <p className="min-h-20 rounded-xl border border-white/10 bg-black px-3.5 py-3 text-sm text-zinc-300">
+                      {selectedEnquiry.notes || "No notes added yet."}
+                    </p>
+                    <button
+                      onClick={() => setEditingNotes(true)}
+                      className="inline-flex items-center gap-2 text-sm font-medium text-[#f59e0b] hover:text-[#fbbf24]"
+                    >
+                      <FaEdit />
+                      Edit Notes
+                    </button>
+                  </div>
+                )}
+              </div>
+
+              <div className="grid grid-cols-1 gap-4 border-t border-white/10 pt-6 md:grid-cols-2">
+                <div>
+                  <p className="mb-1.5 text-[11px] uppercase tracking-wider text-zinc-500">
+                    Created
+                  </p>
+                  <p className="rounded-xl border border-white/10 bg-black px-3.5 py-3 text-sm text-zinc-300">
+                    {new Date(selectedEnquiry.createdAt).toLocaleString()}
+                  </p>
+                </div>
+                <div>
+                  <p className="mb-1.5 text-[11px] uppercase tracking-wider text-zinc-500">
+                    Last Updated
+                  </p>
+                  <p className="rounded-xl border border-white/10 bg-black px-3.5 py-3 text-sm text-zinc-300">
+                    {new Date(selectedEnquiry.updatedAt).toLocaleString()}
+                  </p>
                 </div>
               </div>
             </div>

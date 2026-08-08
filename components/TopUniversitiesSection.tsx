@@ -89,7 +89,7 @@ const TopUniversitiesSection: React.FC = () => {
   }, []);
 
   return (
-    <section className="relative py-20 bg-gradient-to-b from-blue-50 to-white overflow-hidden">
+    <section className="py-12 sm:py-16 lg:py-20 relative bg-gradient-to-b from-blue-50 to-white overflow-hidden">
       <div className="absolute top-10 left-1/2 -translate-x-1/2 w-[500px] h-[250px] bg-sky-100 blur-3xl opacity-40 rounded-lg pointer-events-none" />
 
       <div className="relative z-10 max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">

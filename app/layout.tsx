@@ -101,35 +101,37 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const organizationJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "EducationalOrganization",
+    name: "Summit Global Foundation",
+    description:
+      "MBBS admission consultants offering guidance for medical education in India and abroad.",
+    url: siteUrl,
+    telephone: "+91-9876543210",
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Noida",
+      addressRegion: "Uttar Pradesh",
+      addressCountry: "IN",
+    },
+    areaServed: ["IN", "RU", "KZ", "KG", "NP", "BD"],
+    foundingDate: "2010",
+    slogan: "Your Gateway to Medical Education",
+  };
+
   return (
     <html
       lang="en"
       className={`${inter.variable} h-full antialiased`}
     >
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "EducationalOrganization",
-            name: "Summit Global Foundation",
-            description:
-              "MBBS admission consultants offering guidance for medical education in India and abroad.",
-            url: siteUrl,
-            telephone: "+91-9876543210",
-            address: {
-              "@type": "PostalAddress",
-              addressLocality: "Noida",
-              addressRegion: "Uttar Pradesh",
-              addressCountry: "IN",
-            },
-            areaServed: ["IN", "RU", "KZ", "KG", "NP", "BD"],
-            foundingDate: "2010",
-            slogan: "Your Gateway to Medical Education",
-          }),
-        }}
-      />
       <body className="min-h-full flex flex-col">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(organizationJsonLd).replace(/</g, "\\u003c"),
+          }}
+        />
         <PopupProvider>
           <LayoutWrapper>
             {children}

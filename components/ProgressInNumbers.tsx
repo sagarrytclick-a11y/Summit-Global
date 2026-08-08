@@ -56,7 +56,7 @@ const ProgressInNumbers: React.FC = () => {
   }, []);
 
   return (
-    <section className="relative py-16 sm:py-20 lg:py-24 bg-gradient-to-b from-white to-blue-50 overflow-hidden">
+    <section className="py-12 sm:py-16 lg:py-20 relative bg-gradient-to-b from-white to-blue-50 overflow-hidden">
       <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-amber-300 to-transparent" />
       <div className="absolute top-20 right-0 w-[400px] h-[400px] bg-sky-100 blur-3xl opacity-30 rounded-full pointer-events-none" />
 

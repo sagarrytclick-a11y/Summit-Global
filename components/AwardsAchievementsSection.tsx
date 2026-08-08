@@ -10,7 +10,7 @@ const AwardsAchievementsSection: React.FC = () => {
   const { openPopup } = usePopup();
 
   return (
-    <section className="relative py-20 overflow-hidden bg-gradient-to-br from-[#0b0e24] via-[#141838] to-[#1e2259]">
+    <section className="py-12 sm:py-16 lg:py-20 relative overflow-hidden bg-gradient-to-br from-[#0b0e24] via-[#141838] to-[#1e2259]">
       <div className="absolute top-10 left-20 w-[300px] h-[300px] bg-sky-500/20 blur-3xl rounded-full" />
       <div className="absolute bottom-0 right-0 w-[350px] h-[350px] bg-blue-500/10 blur-3xl rounded-full" />
 

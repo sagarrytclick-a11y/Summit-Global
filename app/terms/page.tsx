@@ -91,7 +91,7 @@ const TermsPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-[#f7f9fc]">
       {/* HERO */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#0f172a] via-[#1e3a8a] to-[#2563eb] py-24">
+      <section className="py-12 sm:py-16 lg:py-20 relative overflow-hidden bg-gradient-to-br from-[#0f172a] via-[#1e3a8a] to-[#2563eb]">
         <div className="absolute top-0 left-0 w-72 h-72 bg-blue-400/20 blur-3xl rounded-lg"></div>
         <div className="absolute bottom-0 right-0 w-80 h-80 bg-cyan-400/20 blur-3xl rounded-lg"></div>
 
@@ -144,7 +144,7 @@ const TermsPage: React.FC = () => {
       </section>
 
       {/* MAIN TERMS */}
-      <section className="max-w-7xl mx-auto px-6 py-20">
+      <section className="py-12 sm:py-16 lg:py-20 max-w-7xl mx-auto px-6">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {sections.map((section, index) => (
             <div

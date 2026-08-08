@@ -96,7 +96,7 @@ const PrivacyPage: React.FC = () => {
       <section className="relative overflow-hidden bg-gradient-to-br from-blue-900 via-blue-800 to-cyan-700 text-white">
         <div className="absolute inset-0 opacity-20 bg-[url('/grid.svg')] bg-cover"></div>
 
-        <div className="relative max-w-7xl mx-auto px-6 py-24 lg:py-32">
+        <div className="relative max-w-7xl mx-auto px-6 py-12 sm:py-16 lg:py-20">
           <div className="max-w-3xl">
             <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/20 px-4 py-2 rounded-lg mb-6">
               <FaLock className="text-cyan-300" />
@@ -169,7 +169,7 @@ const PrivacyPage: React.FC = () => {
       </section>
 
       {/* Main Sections */}
-      <section className="max-w-7xl mx-auto px-6 py-20">
+      <section className="py-12 sm:py-16 lg:py-20 max-w-7xl mx-auto px-6">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {privacySections.map((section, index) => (
             <div
@@ -198,7 +198,7 @@ const PrivacyPage: React.FC = () => {
       </section>
 
       {/* Policies Section */}
-      <section className="bg-white py-20">
+      <section className="py-12 sm:py-16 lg:py-20 bg-white">
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center mb-16">
             <span className="inline-block bg-blue-100 text-blue-700 px-4 py-2 rounded-lg text-sm font-semibold mb-4">
@@ -240,7 +240,7 @@ const PrivacyPage: React.FC = () => {
       </section>
 
       {/* Contact Section */}
-      <section className="py-20">
+      <section className="py-12 sm:py-16 lg:py-20">
         <div className="max-w-5xl mx-auto px-6">
           <div className="bg-gradient-to-r from-blue-800 to-cyan-700 rounded-[32px] p-10 md:p-14 text-white shadow-2xl relative overflow-hidden">
             <div className="absolute top-0 right-0 w-72 h-72 bg-white/10 rounded-lg blur-3xl"></div>

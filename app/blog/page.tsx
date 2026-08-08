@@ -128,7 +128,7 @@ const BlogPage = () => {
 
       {/* Hero */}
       <section className="bg-white border-b border-gray-200">
-        <div className="max-w-7xl mx-auto px-6 py-20 text-center">
+        <div className="max-w-7xl mx-auto px-6 py-12 sm:py-16 lg:py-20 text-center">
           <h1 className="text-5xl font-black text-gray-900 mb-4">
             MBBS <span className="text-blue-600">Blogs</span>
           </h1>
@@ -141,7 +141,7 @@ const BlogPage = () => {
       </section>
 
       {/* Main */}
-      <section className="max-w-7xl mx-auto px-6 py-12">
+      <section className="py-12 sm:py-16 lg:py-20 max-w-7xl mx-auto px-6">
 
         {/* Filters */}
         <div className="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm mb-10">

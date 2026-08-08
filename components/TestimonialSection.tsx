@@ -124,7 +124,7 @@ const TestimonialSection: React.FC = () => {
   }, [isAutoPlaying]);
 
   return (
-    <section className="py-16 sm:py-20 bg-white overflow-hidden">
+    <section className="py-12 sm:py-16 lg:py-20 bg-white overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         {/* HEADER */}
         <div className="text-center max-w-3xl mx-auto mb-10">

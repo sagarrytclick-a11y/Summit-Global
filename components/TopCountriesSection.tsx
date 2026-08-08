@@ -55,7 +55,7 @@ const TopCountriesSection: React.FC = () => {
 
   if (loading) {
     return (
-      <section className="py-20 bg-gradient-to-b from-white to-blue-50">
+      <section className="py-12 sm:py-16 lg:py-20 bg-gradient-to-b from-white to-blue-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="animate-pulse">
             <div className="flex justify-center mb-16">
@@ -81,7 +81,7 @@ const TopCountriesSection: React.FC = () => {
 
   if (error) {
     return (
-      <section className="py-20 bg-gradient-to-b from-white to-blue-50">
+      <section className="py-12 sm:py-16 lg:py-20 bg-gradient-to-b from-white to-blue-50">
         <div className="max-w-7xl mx-auto px-4 text-center">
           <h2 className="text-4xl font-black text-gray-900 mb-4">Something Went Wrong</h2>
           <p className="text-red-500 font-medium">{error}</p>
@@ -91,7 +91,7 @@ const TopCountriesSection: React.FC = () => {
   }
 
   return (
-    <section className="relative py-20 bg-gradient-to-b from-blue-50 to-white overflow-hidden">
+    <section className="py-12 sm:py-16 lg:py-20 relative bg-gradient-to-b from-blue-50 to-white overflow-hidden">
       <div className="absolute top-20 left-1/2 -translate-x-1/2 w-[500px] h-[250px] bg-sky-100 blur-3xl opacity-40 rounded-lg pointer-events-none" />
 
       <div className="relative z-10 max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">

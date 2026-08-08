@@ -1,5 +1,6 @@
 "use client"
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
+import Link from 'next/link';
 import {
   FaChevronLeft,
   FaChevronRight,
@@ -23,7 +24,6 @@ interface BlogItem {
 const BlogSection: React.FC = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isAutoPlay, setIsAutoPlay] = useState(true);
-  const [showAllBlogs, setShowAllBlogs] = useState(false);
   const [blogs, setBlogs] = useState<BlogItem[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -72,18 +72,18 @@ const BlogSection: React.FC = () => {
   }, [featuredBlogs.length]);
 
   useEffect(() => {
-    if (!isAutoPlay || showAllBlogs || featuredBlogs.length === 0) return;
+    if (!isAutoPlay || featuredBlogs.length === 0) return;
 
     const interval = setInterval(() => {
       handleNext();
     }, 5000);
 
     return () => clearInterval(interval);
-  }, [isAutoPlay, showAllBlogs, featuredBlogs.length, handleNext]);
+  }, [isAutoPlay, featuredBlogs.length, handleNext]);
 
   if (loading) {
     return (
-      <section className="py-20 bg-[#F8FAFC]">
+      <section className="py-12 sm:py-16 lg:py-20 bg-[#F8FAFC]">
         <div className="max-w-7xl mx-auto px-4 text-center">
           <div className="inline-block h-12 w-12 rounded-full border-4 border-blue-200 border-t-blue-600 animate-spin" />
         </div>
@@ -93,7 +93,8 @@ const BlogSection: React.FC = () => {
 
   const BlogCard = ({ blog }: { blog: BlogItem }) => {
     return (
-      <div
+      <Link
+        href={`/blog/${blog.id}`}
         className="
           group
           bg-white
@@ -185,7 +186,7 @@ const BlogSection: React.FC = () => {
               ))}
             </div>
 
-            <button
+            <span
               className="
                 flex
                 items-center
@@ -201,15 +202,15 @@ const BlogSection: React.FC = () => {
               <span className="group-hover/btn:translate-x-1 transition-transform">
                 →
               </span>
-            </button>
+            </span>
           </div>
         </div>
-      </div>
+      </Link>
     );
   };
 
   return (
-    <section className="py-20 px-4 bg-[#F8FAFC] overflow-hidden">
+    <section className="py-12 sm:py-16 lg:py-20 px-4 bg-[#F8FAFC] overflow-hidden">
       <div className="max-w-7xl mx-auto">
         {/* HEADER */}
         <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8 mb-14">
@@ -246,8 +247,7 @@ const BlogSection: React.FC = () => {
           </div>
 
           {/* NAV BUTTONS */}
-          {!showAllBlogs && (
-            <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3">
               <button
                 onClick={() => {
                   setIsAutoPlay(false);
@@ -297,30 +297,21 @@ const BlogSection: React.FC = () => {
                 <FaChevronRight />
               </button>
             </div>
-          )}
         </div>
 
         {/* BLOG GRID */}
-        {!showAllBlogs ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {featuredBlogs
-              .slice(currentIndex, currentIndex + CARDS_PER_VIEW)
-              .map((blog) => (
-                <BlogCard key={blog.id} blog={blog} />
-              ))}
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {blogs.map((blog) => (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {featuredBlogs
+            .slice(currentIndex, currentIndex + CARDS_PER_VIEW)
+            .map((blog) => (
               <BlogCard key={blog.id} blog={blog} />
             ))}
-          </div>
-        )}
+        </div>
 
         {/* BUTTON */}
         <div className="flex justify-center mt-16">
-          <button
-            onClick={() => setShowAllBlogs(!showAllBlogs)}
+          <Link
+            href="/blog"
             className="
               px-8
               py-4
@@ -335,10 +326,8 @@ const BlogSection: React.FC = () => {
               hover:scale-105
             "
           >
-            {showAllBlogs
-              ? 'Show Featured Blogs'
-              : `View All ${blogs.length} Blogs`}
-          </button>
+            {`View All ${blogs.length} Blogs`}
+          </Link>
         </div>
       </div>
     </section>

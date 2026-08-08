@@ -1,8 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server';
 import connectDB from '@/lib/mongodb';
 import Enquiry from '@/models/Enquiry';
+import { requireAdmin } from '@/lib/adminAuth';
 
 export async function GET(request: NextRequest) {
+  const auth = requireAdmin(request);
+  if (!auth.ok) return auth.response;
+
   try {
     await connectDB();
     
@@ -14,7 +18,6 @@ export async function GET(request: NextRequest) {
     
     const skip = (page - 1) * limit;
     
-    // Build query
     let query: any = {};
     
     if (status && status !== 'all') {
@@ -30,13 +33,11 @@ export async function GET(request: NextRequest) {
       ];
     }
     
-    // Get enquiries
     const enquiries = await Enquiry.find(query)
       .sort({ createdAt: -1 })
       .skip(skip)
       .limit(limit);
     
-    // Get total count for pagination
     const total = await Enquiry.countDocuments(query);
     
     return NextResponse.json({
@@ -45,19 +46,26 @@ export async function GET(request: NextRequest) {
         page,
         limit,
         total,
-        pages: Math.ceil(total / limit),
+        pages: Math.ceil(total / limit) || 1,
       },
     });
   } catch (error) {
     console.error('Error fetching enquiries:', error);
     return NextResponse.json(
-      { error: 'Failed to fetch enquiries' },
+      {
+        error: 'Failed to fetch enquiries',
+        enquiries: [],
+        pagination: { page: 1, limit: 10, total: 0, pages: 0 },
+      },
       { status: 500 }
     );
   }
 }
 
 export async function PUT(request: NextRequest) {
+  const auth = requireAdmin(request);
+  if (!auth.ok) return auth.response;
+
   try {
     await connectDB();
     
@@ -99,6 +107,9 @@ export async function PUT(request: NextRequest) {
 }
 
 export async function DELETE(request: NextRequest) {
+  const auth = requireAdmin(request);
+  if (!auth.ok) return auth.response;
+
   try {
     await connectDB();
     

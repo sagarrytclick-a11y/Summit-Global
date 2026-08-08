@@ -67,7 +67,7 @@ const StudyAbroadSection: React.FC = () => {
   const country = countries[current];
 
   return (
-    <section className="relative py-16 sm:py-20 lg:py-24 bg-gradient-to-br from-[#0b0e24] via-[#141838] to-[#1e2259] overflow-hidden">
+    <section className="py-12 sm:py-16 lg:py-20 relative bg-gradient-to-br from-[#0b0e24] via-[#141838] to-[#1e2259] overflow-hidden">
       <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-[#f59e0b]/5 blur-3xl opacity-40 rounded-full translate-x-1/2 -translate-y-1/2 pointer-events-none" />
 
       <div className="relative z-10 max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-12">

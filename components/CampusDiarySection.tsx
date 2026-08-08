@@ -136,7 +136,7 @@ const CampusDiarySection: React.FC = () => {
   };
 
   return (
-    <section className="py-16 sm:py-20 overflow-hidden bg-gradient-to-br from-[#0b0e24] via-[#141838] to-[#1e2259]">
+    <section className="py-12 sm:py-16 lg:py-20 overflow-hidden bg-gradient-to-br from-[#0b0e24] via-[#141838] to-[#1e2259]">
       {/* TICKER MARQUEE */}
       <div className="overflow-hidden border-b border-white/10 pb-6 mb-12">
         <div className="flex animate-[marquee_30s_linear_infinite] whitespace-nowrap">

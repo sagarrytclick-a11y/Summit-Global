@@ -161,7 +161,7 @@ const BtechCollegeSlugPage: React.FC = () => {
       <div className="min-h-screen bg-gray-50">
         <div className="animate-pulse">
           <div className="bg-gray-300 h-64" />
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+          <div className="py-12 sm:py-16 lg:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
               <div className="lg:col-span-2 space-y-8">
                 {[...Array(4)].map((_, i) => (
@@ -236,7 +236,7 @@ const BtechCollegeSlugPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Hero Section */}
-      <div className="bg-linear-to-r from-blue-700 to-blue-900 text-white py-16 relative overflow-hidden">
+      <div className="bg-linear-to-r from-blue-700 to-blue-900 text-white py-12 sm:py-16 lg:py-20 relative overflow-hidden">
         <div className="absolute inset-0 bg-blue-600 opacity-20 pointer-events-none">
           <div className="absolute top-0 left-0 w-full h-full opacity-10 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-white via-transparent to-transparent"></div>
         </div>
@@ -311,7 +311,7 @@ const BtechCollegeSlugPage: React.FC = () => {
       </div>
 
       {/* Main Content */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div className="py-12 sm:py-16 lg:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {/* Left Column - All Sections Vertically */}
           <div className="lg:col-span-2 space-y-12">

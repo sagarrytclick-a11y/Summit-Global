@@ -66,7 +66,7 @@ const ServicesSection: React.FC = () => {
   ];
 
   return (
-    <section className="relative py-16 sm:py-20 lg:py-24 bg-gradient-to-b from-blue-50 to-white overflow-hidden">
+    <section className="py-12 sm:py-16 lg:py-20 relative bg-gradient-to-b from-blue-50 to-white overflow-hidden">
       <div className="absolute top-40 left-0 w-[300px] h-[300px] bg-sky-100 blur-3xl opacity-40 rounded-full pointer-events-none" />
       <div className="absolute bottom-20 right-0 w-[400px] h-[400px] bg-blue-100 blur-3xl opacity-30 rounded-full pointer-events-none" />
 

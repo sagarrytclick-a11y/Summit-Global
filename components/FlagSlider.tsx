@@ -73,7 +73,7 @@ const FlagSlider = () => {
   const duplicatedCountries = [...countries, ...countries];
 
   return (
-    <section className="relative bg-white py-20 overflow-hidden">
+    <section className="py-12 sm:py-16 lg:py-20 relative bg-white overflow-hidden">
       {/* BACKGROUND */}
       <div className="absolute inset-0 bg-[linear-gradient(to_bottom,#ffffff,#f8fafc)]" />
 

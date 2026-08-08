@@ -46,7 +46,7 @@ const WhoWeAre: React.FC = () => {
   ];
 
   return (
-    <section className="relative py-16 sm:py-20 lg:py-24 bg-white overflow-hidden">
+    <section className="py-12 sm:py-16 lg:py-20 relative bg-white overflow-hidden">
       <div className="absolute top-1/2 left-0 w-[500px] h-[500px] bg-[#f59e0b]/5 blur-3xl opacity-60 rounded-full -translate-x-1/2 -translate-y-1/2 pointer-events-none" />
 
       <div className="relative z-10 max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-12">

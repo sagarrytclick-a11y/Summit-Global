@@ -1,15 +1,17 @@
 import { NextRequest, NextResponse } from 'next/server';
 import connectDB from '@/lib/mongodb';
 import Enquiry from '@/models/Enquiry';
+import { requireAdmin } from '@/lib/adminAuth';
 
 export async function GET(request: NextRequest) {
+  const auth = requireAdmin(request);
+  if (!auth.ok) return auth.response;
+
   try {
     await connectDB();
     
-    // Get total enquiries
     const totalEnquiries = await Enquiry.countDocuments();
     
-    // Get enquiries by status
     const statusStats: any = await Enquiry.aggregate([
       {
         $group: {
@@ -19,7 +21,6 @@ export async function GET(request: NextRequest) {
       }
     ]);
     
-    // Get enquiries by course interest
     const courseStats: any = await Enquiry.aggregate([
       {
         $group: {
@@ -29,7 +30,6 @@ export async function GET(request: NextRequest) {
       }
     ]);
     
-    // Get today's enquiries
     const today = new Date();
     today.setHours(0, 0, 0, 0);
     const tomorrow = new Date(today);
@@ -42,7 +42,6 @@ export async function GET(request: NextRequest) {
       }
     });
     
-    // Get this week's enquiries
     const weekStart = new Date();
     weekStart.setDate(weekStart.getDate() - weekStart.getDay());
     weekStart.setHours(0, 0, 0, 0);
@@ -53,7 +52,6 @@ export async function GET(request: NextRequest) {
       }
     });
     
-    // Get this month's enquiries
     const monthStart = new Date();
     monthStart.setDate(1);
     monthStart.setHours(0, 0, 0, 0);
@@ -64,7 +62,6 @@ export async function GET(request: NextRequest) {
       }
     });
     
-    // Get recent enquiries (last 7 days)
     const sevenDaysAgo = new Date();
     sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 7);
     

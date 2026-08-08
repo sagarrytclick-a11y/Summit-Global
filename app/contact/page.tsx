@@ -106,7 +106,7 @@ const ContactPage: React.FC = () => {
   return (
     <div className="bg-white min-h-screen">
       {/* HERO */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#0b0e24] via-[#141838] to-[#1e2259] py-20 lg:py-28">
+      <section className="py-12 sm:py-16 lg:py-20 relative overflow-hidden bg-gradient-to-br from-[#0b0e24] via-[#141838] to-[#1e2259]">
         <div className="absolute top-0 left-0 w-[500px] h-[500px] bg-[#f59e0b]/5 blur-3xl rounded-full -translate-x-1/2 -translate-y-1/2 pointer-events-none" />
         <div className="absolute bottom-0 right-0 w-[400px] h-[400px] bg-[#f59e0b]/5 blur-3xl rounded-full translate-x-1/3 translate-y-1/3 pointer-events-none" />
 
@@ -161,7 +161,7 @@ const ContactPage: React.FC = () => {
       </section>
 
       {/* MAIN - Form + Info */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-16 lg:py-20">
+      <section className="py-12 sm:py-16 lg:py-20 max-w-7xl mx-auto px-4 sm:px-6">
         <div className="grid lg:grid-cols-[1.2fr_1fr] gap-12">
           {/* FORM */}
           <div id="contact-form">

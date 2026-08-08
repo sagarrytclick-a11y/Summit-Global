@@ -160,7 +160,7 @@ const HeroSection = () => {
       </div>
 
       {/* MAIN CONTENT */}
-      <div className="relative z-10 max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-12 py-14 sm:py-16 lg:py-20">
+      <div className="relative z-10 max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-12 py-12 sm:py-16 lg:py-20">
         <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center min-h-[500px] lg:min-h-[580px]">
 
           {/* LEFT CONTENT */}

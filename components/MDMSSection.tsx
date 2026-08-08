@@ -55,7 +55,7 @@ const MDMSSection: React.FC = () => {
 
   if (loading) {
     return (
-      <section className="py-16 px-4 bg-gray-50">
+      <section className="py-12 sm:py-16 lg:py-20 px-4 bg-gray-50">
         <div className="max-w-7xl mx-auto">
           <div className="animate-pulse">
             <div className="flex justify-center mb-12">
@@ -80,7 +80,7 @@ const MDMSSection: React.FC = () => {
   }
 
   return (
-    <section className="py-16 px-4 bg-gray-50">
+    <section className="py-12 sm:py-16 lg:py-20 px-4 bg-gray-50">
       <div className="max-w-7xl mx-auto">
         {/* Section Header */}
         <div className="text-center mb-12">

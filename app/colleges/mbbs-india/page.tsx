@@ -132,7 +132,7 @@ const MbbsIndiaPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-white">
       {/* HERO SECTION */}
-      <section className="relative bg-gradient-to-br from-[#0b0e24] via-[#141838] to-[#1e2259] py-16 sm:py-20 lg:py-24 text-white overflow-hidden">
+      <section className="py-12 sm:py-16 lg:py-20 relative bg-gradient-to-br from-[#0b0e24] via-[#141838] to-[#1e2259] text-white overflow-hidden">
         <div className="absolute inset-0 opacity-10 bg-[url('/grid.svg')]"></div>
         <div className="absolute bottom-0 left-0 w-72 h-72 bg-[#009edb]/10 blur-3xl rounded-full"></div>
 
@@ -220,7 +220,7 @@ const MbbsIndiaPage: React.FC = () => {
       </section>
 
       {/* STEP CARDS */}
-      <section className="bg-gray-50 py-10 sm:py-14">
+      <section className="py-12 sm:py-16 lg:py-20 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {[
@@ -262,7 +262,7 @@ const MbbsIndiaPage: React.FC = () => {
       </section>
 
       {/* MAIN CONTENT */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+      <section className="py-12 sm:py-16 lg:py-20 max-w-7xl mx-auto px-4 sm:px-6">
         {/* College Directory */}
         <div className="mb-8">
           <div className="inline-flex items-center gap-2 bg-[#1e2259] px-3 py-1.5 rounded-md mb-3">
