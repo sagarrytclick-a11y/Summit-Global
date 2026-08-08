@@ -130,69 +130,140 @@ const MbbsAbroadPage: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-white overflow-x-hidden">
       {/* HERO SECTION */}
       <section className="py-12 sm:py-16 lg:py-20 relative bg-gradient-to-br from-[#0b0e24] via-[#141838] to-[#1e2259] text-white overflow-hidden">
         <div className="absolute inset-0 opacity-10 bg-[url('/grid.svg')]"></div>
-        <div className="absolute bottom-0 left-0 w-72 h-72 bg-[#009edb]/10 blur-3xl rounded-full"></div>
+        <div className="absolute bottom-0 left-0 w-72 h-72 bg-[#009edb]/10 blur-3xl rounded-full pointer-events-none"></div>
+        <div className="absolute top-0 right-0 w-80 h-80 bg-[#f59e0b]/10 blur-3xl rounded-full pointer-events-none"></div>
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6">
-          {/* Breadcrumb */}
-          <nav className="flex items-center gap-2 text-sm text-blue-200/70 mb-6">
-            <Link href="/" className="hover:text-white transition-colors">HOME</Link>
-            <span>/</span>
-            <span className="text-white font-medium">MBBS Abroad</span>
-          </nav>
+          <div className="grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
+            {/* LEFT */}
+            <div className="min-w-0">
+              <nav className="flex items-center gap-2 text-sm text-blue-200/70 mb-6">
+                <Link href="/" className="hover:text-white transition-colors">HOME</Link>
+                <span>/</span>
+                <span className="text-white font-medium">MBBS Abroad</span>
+              </nav>
 
-          {/* Badge */}
-          <div className="inline-flex items-center gap-2 bg-[#1e2259] px-4 py-2 rounded-lg mb-4">
-            <FaGlobeAsia className="text-white text-sm" />
-            <span className="text-xs font-bold tracking-wider text-white">MBBS ABROAD</span>
-          </div>
+              <div className="inline-flex items-center gap-2 bg-white/5 border border-white/10 px-4 py-2 rounded-lg mb-4">
+                <FaGlobeAsia className="text-[#f59e0b] text-sm" />
+                <span className="text-xs font-bold tracking-wider text-white">MBBS ABROAD</span>
+              </div>
 
-          <div className="max-w-3xl">
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black mb-4 leading-tight">
-              Your gateway to{" "}
-              <span className="text-[#009edb]">MBBS Abroad</span>
-            </h1>
-            <p className="text-base sm:text-lg text-blue-100/80 leading-relaxed">
-              Explore top NMC &amp; WHO approved medical universities across the world with
-              affordable fees and global recognition.
-            </p>
-          </div>
+              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black mb-4 leading-tight break-words">
+                Your gateway to{" "}
+                <span className="text-[#009edb]">MBBS Abroad</span>
+              </h1>
+              <p className="text-base sm:text-lg text-blue-100/80 leading-relaxed max-w-xl">
+                Explore top NMC &amp; WHO approved medical universities across the world with
+                affordable fees and global recognition.
+              </p>
 
-          {/* STATS */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-10 max-w-3xl">
-            <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl p-5 text-center">
-              <p className="text-3xl sm:text-4xl font-black text-[#009edb]">{totalCountries}+</p>
-              <p className="text-sm text-blue-100/70 mt-1 font-medium">Countries</p>
+              <div className="grid grid-cols-3 gap-2 sm:gap-3 mt-8 max-w-lg">
+                <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl p-3 sm:p-4 text-center min-w-0">
+                  <p className="text-xl sm:text-3xl font-black text-[#009edb] truncate">{totalCountries}+</p>
+                  <p className="text-[10px] sm:text-xs text-blue-100/70 mt-1 font-medium">Countries</p>
+                </div>
+                <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl p-3 sm:p-4 text-center min-w-0">
+                  <p className="text-xl sm:text-3xl font-black text-[#009edb] truncate">{totalColleges}+</p>
+                  <p className="text-[10px] sm:text-xs text-blue-100/70 mt-1 font-medium">Universities</p>
+                </div>
+                <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl p-3 sm:p-4 text-center min-w-0">
+                  <p className="text-xl sm:text-3xl font-black text-[#009edb]">Yes</p>
+                  <p className="text-[10px] sm:text-xs text-blue-100/70 mt-1 font-medium">Visa</p>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap gap-3 sm:gap-4 mt-8">
+                <Link
+                  href="/contact"
+                  className="inline-flex items-center gap-2 bg-[#f59e0b] hover:bg-[#d97706] text-white px-5 sm:px-6 py-3 rounded-lg font-bold text-sm transition-all"
+                >
+                  Enquire Now
+                  <FaArrowRight className="text-xs" />
+                </Link>
+                <a
+                  href="tel:+919354023968"
+                  className="inline-flex items-center gap-2 border border-white/20 hover:bg-white/10 text-white px-5 sm:px-6 py-3 rounded-lg font-bold text-sm transition-all"
+                >
+                  <FaHeadset className="text-xs" />
+                  Speak to an Expert
+                </a>
+              </div>
             </div>
-            <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl p-5 text-center">
-              <p className="text-3xl sm:text-4xl font-black text-[#009edb]">{totalColleges}+</p>
-              <p className="text-sm text-blue-100/70 mt-1 font-medium">Universities</p>
-            </div>
-            <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl p-5 text-center">
-              <p className="text-3xl sm:text-4xl font-black text-[#009edb]">Yes</p>
-              <p className="text-sm text-blue-100/70 mt-1 font-medium">Visa Support</p>
-            </div>
-          </div>
 
-          {/* CTA Buttons */}
-          <div className="flex flex-wrap gap-4 mt-10">
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-2 bg-[#f59e0b] hover:bg-[#d97706] text-white px-6 py-3 rounded-lg font-bold text-sm transition-all"
-            >
-              Enquire Now
-              <FaArrowRight className="text-xs" />
-            </Link>
-            <a
-              href="tel:+919354023968"
-              className="inline-flex items-center gap-2 border border-white/20 hover:bg-white/10 text-white px-6 py-3 rounded-lg font-bold text-sm transition-all"
-            >
-              <FaHeadset className="text-xs" />
-              Speak to an Expert
-            </a>
+            {/* RIGHT — Image collage */}
+            <div className="relative mx-auto w-full max-w-md lg:max-w-none min-w-0 pb-4">
+              <div className="grid grid-cols-2 gap-3 sm:gap-4">
+                <div className="space-y-3 sm:space-y-4 min-w-0">
+                  <div className="relative rounded-2xl overflow-hidden border border-white/10 shadow-2xl h-44 sm:h-56 lg:h-64">
+                    <img
+                      src="https://i.pinimg.com/1200x/29/2d/e2/292de231f2d4bb8572813423294bae60.jpg"
+                      alt="Study MBBS in Russia"
+                      className="w-full h-full object-cover"
+                      loading="eager"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#0b0e24]/80 via-transparent to-transparent" />
+                    <div className="absolute bottom-3 left-3 right-3">
+                      <p className="text-[10px] font-bold uppercase tracking-wider text-[#f59e0b]">Popular</p>
+                      <p className="text-sm font-bold text-white">MBBS in Russia</p>
+                    </div>
+                  </div>
+                  <div className="relative rounded-2xl overflow-hidden border border-white/10 shadow-xl h-32 sm:h-40">
+                    <img
+                      src="https://studymbbsinrussia.co.in/wp-content/uploads/2023/06/Perm-State-Medical-University-Russia.jpg"
+                      alt="Medical university abroad"
+                      className="w-full h-full object-cover"
+                      loading="lazy"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#0b0e24]/70 to-transparent" />
+                    <div className="absolute bottom-3 left-3">
+                      <p className="text-xs font-bold text-white">WHO &amp; NMC Listed</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="space-y-3 sm:space-y-4 pt-6 sm:pt-10 min-w-0">
+                  <div className="relative rounded-2xl overflow-hidden border border-white/10 shadow-xl h-32 sm:h-40">
+                    <img
+                      src="https://i.pinimg.com/1200x/16/01/a1/1601a122fa2792080fd1e57c50abc8ab.jpg"
+                      alt="Study MBBS in Kazakhstan"
+                      className="w-full h-full object-cover"
+                      loading="lazy"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#0b0e24]/70 to-transparent" />
+                    <div className="absolute bottom-3 left-3">
+                      <p className="text-xs font-bold text-white">Kazakhstan</p>
+                    </div>
+                  </div>
+                  <div className="relative rounded-2xl overflow-hidden border border-white/10 shadow-2xl h-44 sm:h-56 lg:h-64">
+                    <img
+                      src="https://i.pinimg.com/1200x/db/8a/4a/db8a4aa1c8deabf44d9c894cdd6e29f9.jpg"
+                      alt="Study MBBS abroad campuses"
+                      className="w-full h-full object-cover"
+                      loading="lazy"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#0b0e24]/80 via-transparent to-transparent" />
+                    <div className="absolute bottom-3 left-3 right-3">
+                      <p className="text-[10px] font-bold uppercase tracking-wider text-[#009edb]">Global</p>
+                      <p className="text-sm font-bold text-white">Top Universities</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="absolute bottom-0 left-3 z-10 bg-white text-[#0b0e24] rounded-xl px-4 py-2.5 shadow-xl flex items-center gap-2.5 border border-white/20 max-w-[220px]">
+                <div className="w-8 h-8 rounded-lg bg-[#f59e0b]/15 flex items-center justify-center shrink-0">
+                  <FaGlobeAsia className="text-[#f59e0b] text-sm" />
+                </div>
+                <div className="min-w-0">
+                  <p className="text-sm font-black leading-none truncate">{totalCountries}+ Countries</p>
+                  <p className="text-[10px] text-gray-500 font-medium mt-0.5">Study destinations</p>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>

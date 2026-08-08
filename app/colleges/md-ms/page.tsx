@@ -137,47 +137,63 @@ const MdMsPage: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-white overflow-x-hidden">
       
       {/* HERO SECTION */}
       <section className="py-12 sm:py-16 lg:py-20 relative bg-gradient-to-br from-[#0b0e24] via-[#141838] to-[#1e2259] text-white overflow-hidden">
+        <div className="absolute inset-0 opacity-10 bg-[url('/grid.svg')]"></div>
         <div className="absolute top-0 left-0 w-[500px] h-[500px] bg-[#009edb]/10 blur-3xl rounded-full -translate-x-1/2 -translate-y-1/2 pointer-events-none" />
         <div className="absolute bottom-0 right-0 w-[400px] h-[400px] bg-[#f59e0b]/5 blur-3xl rounded-full translate-x-1/3 translate-y-1/3 pointer-events-none" />
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6">
-          <nav className="flex items-center gap-2 text-sm text-blue-200/60 mb-6">
-            <Link href="/" className="hover:text-white transition-colors">HOME</Link>
-            <span>/</span>
-            <span className="text-white font-medium">MD/MS</span>
-          </nav>
+          <div className="grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
+            {/* LEFT */}
+            <div className="min-w-0">
+              <nav className="flex items-center gap-2 text-sm text-blue-200/60 mb-6">
+                <Link href="/" className="hover:text-white transition-colors">HOME</Link>
+                <span>/</span>
+                <span className="text-white font-medium">MD/MS</span>
+              </nav>
 
-          <div className="grid lg:grid-cols-[1.3fr_0.7fr] gap-12 items-center">
-            {/* Left Content */}
-            <div>
-              <div className="inline-flex items-center gap-2 bg-white/5 border border-white/10 px-4 py-2 rounded-lg mb-6">
-                <FaUserMd className="text-[#009edb] text-sm" />
-                <span className="text-xs font-bold tracking-wider text-white/90 uppercase">Postgraduate Medical Directory 2026</span>
+              <div className="inline-flex items-center gap-2 bg-white/5 border border-white/10 px-4 py-2 rounded-lg mb-4">
+                <FaUserMd className="text-[#f59e0b] text-sm" />
+                <span className="text-xs font-bold tracking-wider text-white/90 uppercase">Postgraduate Medical Directory</span>
               </div>
 
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black mb-6 leading-tight tracking-tight">
+              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black mb-4 leading-tight break-words tracking-tight">
                 Top <span className="text-[#009edb]">MD/MS Colleges</span> in India
               </h1>
-              <p className="text-base sm:text-lg text-blue-100/70 leading-relaxed max-w-xl mb-8">
+              <p className="text-base sm:text-lg text-blue-100/70 leading-relaxed max-w-xl">
                 Discover top government &amp; private medical colleges for MD/MS with complete
                 details about fees, seats, rankings, and admissions process.
               </p>
 
-              <div className="flex flex-col sm:flex-row gap-4">
+              <div className="grid grid-cols-3 gap-2 sm:gap-3 mt-8 max-w-lg">
+                <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl p-3 sm:p-4 text-center min-w-0">
+                  <p className="text-xl sm:text-3xl font-black text-[#009edb] truncate">{states.length}+</p>
+                  <p className="text-[10px] sm:text-xs text-blue-100/70 mt-1 font-medium">States</p>
+                </div>
+                <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl p-3 sm:p-4 text-center min-w-0">
+                  <p className="text-xl sm:text-3xl font-black text-[#009edb] truncate">{allColleges.length}+</p>
+                  <p className="text-[10px] sm:text-xs text-blue-100/70 mt-1 font-medium">Colleges</p>
+                </div>
+                <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl p-3 sm:p-4 text-center min-w-0">
+                  <p className="text-xl sm:text-3xl font-black text-[#009edb] truncate">{formatSeats(totalSeats)}</p>
+                  <p className="text-[10px] sm:text-xs text-blue-100/70 mt-1 font-medium">PG Seats</p>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap gap-3 sm:gap-4 mt-8">
                 <Link
                   href="/contact"
-                  className="inline-flex items-center justify-center gap-2 bg-[#f59e0b] hover:bg-[#e09300] text-[#0b0e24] px-8 py-4 rounded-xl font-bold text-sm transition-all shadow-lg shadow-[#f59e0b]/20"
+                  className="inline-flex items-center gap-2 bg-[#f59e0b] hover:bg-[#e09300] text-[#0b0e24] px-5 sm:px-6 py-3 rounded-lg font-bold text-sm transition-all"
                 >
                   Get Free Counselling
                   <FaArrowRight className="text-xs" />
                 </Link>
                 <a
                   href="tel:+919354023968"
-                  className="inline-flex items-center justify-center gap-2 border border-white/20 bg-white/5 hover:bg-white/10 text-white px-8 py-4 rounded-xl font-bold text-sm transition-all"
+                  className="inline-flex items-center gap-2 border border-white/20 hover:bg-white/10 text-white px-5 sm:px-6 py-3 rounded-lg font-bold text-sm transition-all"
                 >
                   <FaHeadset className="text-xs" />
                   Speak to an Expert
@@ -185,23 +201,73 @@ const MdMsPage: React.FC = () => {
               </div>
             </div>
 
-            {/* Right Side: Clean Counter Dashboard */}
-            <div className="bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl p-6 sm:p-8 shadow-2xl">
-              <h3 className="text-sm font-bold text-blue-200 uppercase tracking-wider mb-6 text-center lg:text-left">
-                Overall Overview
-              </h3>
-              <div className="grid grid-cols-1 gap-4">
-                <div className="bg-[#141838]/60 border border-white/5 rounded-xl p-4 flex items-center justify-between">
-                  <span className="text-sm text-blue-100/70 font-medium">Total States Covered</span>
-                  <p className="text-2xl font-black text-[#009edb]">{states.length}</p>
+            {/* RIGHT — Image collage */}
+            <div className="relative mx-auto w-full max-w-md lg:max-w-none min-w-0 pb-4">
+              <div className="grid grid-cols-2 gap-3 sm:gap-4">
+                <div className="space-y-3 sm:space-y-4 min-w-0">
+                  <div className="relative rounded-2xl overflow-hidden border border-white/10 shadow-2xl h-44 sm:h-56 lg:h-64">
+                    <img
+                      src="https://medicaldialogues.in/h-upload/2020/03/23/125794-kgmu.jpg"
+                      alt="KGMU medical college"
+                      className="w-full h-full object-cover"
+                      loading="eager"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#0b0e24]/80 via-transparent to-transparent" />
+                    <div className="absolute bottom-3 left-3 right-3">
+                      <p className="text-[10px] font-bold uppercase tracking-wider text-[#f59e0b]">Top PG</p>
+                      <p className="text-sm font-bold text-white">KGMU Lucknow</p>
+                    </div>
+                  </div>
+                  <div className="relative rounded-2xl overflow-hidden border border-white/10 shadow-xl h-32 sm:h-40">
+                    <img
+                      src="/docter.png"
+                      alt="MD MS medical specialists"
+                      className="w-full h-full object-cover object-top"
+                      loading="lazy"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#0b0e24]/70 to-transparent" />
+                    <div className="absolute bottom-3 left-3">
+                      <p className="text-xs font-bold text-white">Specializations</p>
+                    </div>
+                  </div>
                 </div>
-                <div className="bg-[#141838]/60 border border-white/5 rounded-xl p-4 flex items-center justify-between">
-                  <span className="text-sm text-blue-100/70 font-medium">Listed PG Colleges</span>
-                  <p className="text-2xl font-black text-[#009edb]">{allColleges.length}</p>
+
+                <div className="space-y-3 sm:space-y-4 pt-6 sm:pt-10 min-w-0">
+                  <div className="relative rounded-2xl overflow-hidden border border-white/10 shadow-xl h-32 sm:h-40">
+                    <img
+                      src="https://www.edufever.com/wp-content/uploads/2021/12/Kasturba-Medical-College-Manipal-1.webp"
+                      alt="Kasturba Medical College Manipal"
+                      className="w-full h-full object-cover"
+                      loading="lazy"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#0b0e24]/70 to-transparent" />
+                    <div className="absolute bottom-3 left-3">
+                      <p className="text-xs font-bold text-white">KMC Manipal</p>
+                    </div>
+                  </div>
+                  <div className="relative rounded-2xl overflow-hidden border border-white/10 shadow-2xl h-44 sm:h-56 lg:h-64">
+                    <img
+                      src="https://i.pinimg.com/736x/07/f4/ab/07f4ab0f8d622bbedd6817994e3f1847.jpg"
+                      alt="MD MS colleges in India"
+                      className="w-full h-full object-cover"
+                      loading="lazy"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#0b0e24]/80 via-transparent to-transparent" />
+                    <div className="absolute bottom-3 left-3 right-3">
+                      <p className="text-[10px] font-bold uppercase tracking-wider text-[#009edb]">NEET PG</p>
+                      <p className="text-sm font-bold text-white">Govt &amp; Private</p>
+                    </div>
+                  </div>
                 </div>
-                <div className="bg-[#141838]/60 border border-white/5 rounded-xl p-4 flex items-center justify-between">
-                  <span className="text-sm text-blue-100/70 font-medium">Available PG Seats</span>
-                  <p className="text-2xl font-black text-[#009edb]">{formatSeats(totalSeats)}</p>
+              </div>
+
+              <div className="absolute bottom-0 left-3 z-10 bg-white text-[#0b0e24] rounded-xl px-4 py-2.5 shadow-xl flex items-center gap-2.5 border border-white/20 max-w-[220px]">
+                <div className="w-8 h-8 rounded-lg bg-[#f59e0b]/15 flex items-center justify-center shrink-0">
+                  <FaStethoscope className="text-[#f59e0b] text-sm" />
+                </div>
+                <div className="min-w-0">
+                  <p className="text-sm font-black leading-none truncate">{allColleges.length}+ Colleges</p>
+                  <p className="text-[10px] text-gray-500 font-medium mt-0.5">MD / MS seats</p>
                 </div>
               </div>
             </div>

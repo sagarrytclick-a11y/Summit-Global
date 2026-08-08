@@ -130,70 +130,141 @@ const MbbsIndiaPage: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-white overflow-x-hidden">
       {/* HERO SECTION */}
       <section className="py-12 sm:py-16 lg:py-20 relative bg-gradient-to-br from-[#0b0e24] via-[#141838] to-[#1e2259] text-white overflow-hidden">
         <div className="absolute inset-0 opacity-10 bg-[url('/grid.svg')]"></div>
-        <div className="absolute bottom-0 left-0 w-72 h-72 bg-[#009edb]/10 blur-3xl rounded-full"></div>
+        <div className="absolute bottom-0 left-0 w-72 h-72 bg-[#009edb]/10 blur-3xl rounded-full pointer-events-none"></div>
+        <div className="absolute top-0 right-0 w-80 h-80 bg-[#f59e0b]/10 blur-3xl rounded-full pointer-events-none"></div>
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6">
-          {/* Breadcrumb */}
-          <nav className="flex items-center gap-2 text-sm text-blue-200/70 mb-6">
-            <Link href="/" className="hover:text-white transition-colors">HOME</Link>
-            <span>/</span>
-            <span className="text-white font-medium">MBBS India</span>
-          </nav>
+          <div className="grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
+            {/* LEFT */}
+            <div className="min-w-0">
+              <nav className="flex items-center gap-2 text-sm text-blue-200/70 mb-6">
+                <Link href="/" className="hover:text-white transition-colors">HOME</Link>
+                <span>/</span>
+                <span className="text-white font-medium">MBBS India</span>
+              </nav>
 
-          {/* Badge */}
-          <div className="inline-flex items-center gap-2 bg-[#1e2259] px-4 py-2 rounded-lg mb-4">
-            <FaGraduationCap className="text-white text-sm" />
-            <span className="text-xs font-bold tracking-wider text-white">MBBS INDIA</span>
-          </div>
+              <div className="inline-flex items-center gap-2 bg-white/5 border border-white/10 px-4 py-2 rounded-lg mb-4">
+                <FaGraduationCap className="text-[#f59e0b] text-sm" />
+                <span className="text-xs font-bold tracking-wider text-white">MBBS INDIA</span>
+              </div>
 
-          <div className="max-w-3xl">
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black mb-4 leading-tight">
-              Explore Top{" "}
-              <span className="text-[#009edb]">MBBS Colleges</span>{" "}
-              in India
-            </h1>
-            <p className="text-base sm:text-lg text-blue-100/80 leading-relaxed">
-              Discover top government &amp; private medical colleges with complete details about
-              fees, seats, rankings and admissions.
-            </p>
-          </div>
+              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black mb-4 leading-tight break-words">
+                Explore Top{" "}
+                <span className="text-[#009edb]">MBBS Colleges</span>{" "}
+                in India
+              </h1>
+              <p className="text-base sm:text-lg text-blue-100/80 leading-relaxed max-w-xl">
+                Discover top government &amp; private medical colleges with complete details about
+                fees, seats, rankings and admissions.
+              </p>
 
-          {/* STATS */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-10 max-w-3xl">
-            <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl p-5 text-center">
-              <p className="text-3xl sm:text-4xl font-black text-[#009edb]">{allColleges.length}+</p>
-              <p className="text-sm text-blue-100/70 mt-1 font-medium">Medical Colleges</p>
+              <div className="grid grid-cols-3 gap-2 sm:gap-3 mt-8 max-w-lg">
+                <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl p-3 sm:p-4 text-center min-w-0">
+                  <p className="text-xl sm:text-3xl font-black text-[#009edb] truncate">{allColleges.length}+</p>
+                  <p className="text-[10px] sm:text-xs text-blue-100/70 mt-1 font-medium">Colleges</p>
+                </div>
+                <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl p-3 sm:p-4 text-center min-w-0">
+                  <p className="text-xl sm:text-3xl font-black text-[#009edb] truncate">{totalSeats.toLocaleString()}+</p>
+                  <p className="text-[10px] sm:text-xs text-blue-100/70 mt-1 font-medium">Seats</p>
+                </div>
+                <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl p-3 sm:p-4 text-center min-w-0">
+                  <p className="text-xl sm:text-3xl font-black text-[#009edb] truncate">{allColleges.filter(c => c.type === 'Government').length}+</p>
+                  <p className="text-[10px] sm:text-xs text-blue-100/70 mt-1 font-medium">Govt.</p>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap gap-3 sm:gap-4 mt-8">
+                <Link
+                  href="/contact"
+                  className="inline-flex items-center gap-2 bg-[#f59e0b] hover:bg-[#d97706] text-white px-5 sm:px-6 py-3 rounded-lg font-bold text-sm transition-all"
+                >
+                  Get Free Counselling
+                  <FaArrowRight className="text-xs" />
+                </Link>
+                <a
+                  href="tel:+919354023968"
+                  className="inline-flex items-center gap-2 border border-white/20 hover:bg-white/10 text-white px-5 sm:px-6 py-3 rounded-lg font-bold text-sm transition-all"
+                >
+                  <FaHeadset className="text-xs" />
+                  Speak to an Expert
+                </a>
+              </div>
             </div>
-            <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl p-5 text-center">
-              <p className="text-3xl sm:text-4xl font-black text-[#009edb]">{totalSeats.toLocaleString()}+</p>
-              <p className="text-sm text-blue-100/70 mt-1 font-medium">MBBS Seats</p>
-            </div>
-            <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl p-5 text-center">
-              <p className="text-3xl sm:text-4xl font-black text-[#009edb]">{allColleges.filter(c => c.type === 'Government').length}+</p>
-              <p className="text-sm text-blue-100/70 mt-1 font-medium">Government Colleges</p>
-            </div>
-          </div>
 
-          {/* CTA Buttons */}
-          <div className="flex flex-wrap gap-4 mt-10">
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-2 bg-[#f59e0b] hover:bg-[#d97706] text-white px-6 py-3 rounded-lg font-bold text-sm transition-all"
-            >
-              Get Free Counselling
-              <FaArrowRight className="text-xs" />
-            </Link>
-            <a
-              href="tel:+919354023968"
-              className="inline-flex items-center gap-2 border border-white/20 hover:bg-white/10 text-white px-6 py-3 rounded-lg font-bold text-sm transition-all"
-            >
-              <FaHeadset className="text-xs" />
-              Speak to an Expert
-            </a>
+            {/* RIGHT — Image collage */}
+            <div className="relative mx-auto w-full max-w-md lg:max-w-none min-w-0 pb-4">
+              <div className="grid grid-cols-2 gap-3 sm:gap-4">
+                <div className="space-y-3 sm:space-y-4 min-w-0">
+                  <div className="relative rounded-2xl overflow-hidden border border-white/10 shadow-2xl h-44 sm:h-56 lg:h-64">
+                    <img
+                      src="https://future-mbbs.com/wp-content/uploads/2025/04/shutterstock_2138771655-scaled.jpg"
+                      alt="AIIMS Delhi campus"
+                      className="w-full h-full object-cover"
+                      loading="eager"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#0b0e24]/80 via-transparent to-transparent" />
+                    <div className="absolute bottom-3 left-3 right-3">
+                      <p className="text-[10px] font-bold uppercase tracking-wider text-[#f59e0b]">#1 Ranked</p>
+                      <p className="text-sm font-bold text-white">AIIMS Delhi</p>
+                    </div>
+                  </div>
+                  <div className="relative rounded-2xl overflow-hidden border border-white/10 shadow-xl h-32 sm:h-40">
+                    <img
+                      src="/medical.png"
+                      alt="Medical education guidance"
+                      className="w-full h-full object-cover object-top"
+                      loading="lazy"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#0b0e24]/70 to-transparent" />
+                    <div className="absolute bottom-3 left-3">
+                      <p className="text-xs font-bold text-white">Expert Counselling</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="space-y-3 sm:space-y-4 pt-6 sm:pt-10 min-w-0">
+                  <div className="relative rounded-2xl overflow-hidden border border-white/10 shadow-xl h-32 sm:h-40">
+                    <img
+                      src="https://mbbscouncilcdn.s3.ap-south-1.amazonaws.com/wp-content/uploads/2017/04/maulana-azad-medical-college-mamc-delhi.jpg"
+                      alt="Maulana Azad Medical College"
+                      className="w-full h-full object-cover"
+                      loading="lazy"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#0b0e24]/70 to-transparent" />
+                    <div className="absolute bottom-3 left-3">
+                      <p className="text-xs font-bold text-white">MAMC Delhi</p>
+                    </div>
+                  </div>
+                  <div className="relative rounded-2xl overflow-hidden border border-white/10 shadow-2xl h-44 sm:h-56 lg:h-64">
+                    <img
+                      src="https://i.pinimg.com/736x/f7/86/b8/f786b86022ccf644d854b400f4dc62bc.jpg"
+                      alt="Top medical colleges in India"
+                      className="w-full h-full object-cover"
+                      loading="lazy"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#0b0e24]/80 via-transparent to-transparent" />
+                    <div className="absolute bottom-3 left-3 right-3">
+                      <p className="text-[10px] font-bold uppercase tracking-wider text-[#009edb]">Pan India</p>
+                      <p className="text-sm font-bold text-white">Govt &amp; Private Colleges</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="absolute bottom-0 left-3 z-10 bg-white text-[#0b0e24] rounded-xl px-4 py-2.5 shadow-xl flex items-center gap-2.5 border border-white/20 max-w-[220px]">
+                <div className="w-8 h-8 rounded-lg bg-[#f59e0b]/15 flex items-center justify-center shrink-0">
+                  <FaUniversity className="text-[#f59e0b] text-sm" />
+                </div>
+                <div className="min-w-0">
+                  <p className="text-sm font-black leading-none truncate">{allColleges.length}+ Colleges</p>
+                  <p className="text-[10px] text-gray-500 font-medium mt-0.5">Across India</p>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -294,14 +365,14 @@ const MbbsIndiaPage: React.FC = () => {
         </div>
 
         {/* State Filter */}
-        <div className="overflow-x-auto -mx-4 sm:mx-0 px-4 sm:px-0 mb-8">
+        <div className="overflow-x-auto max-w-full mb-8">
           <div className="flex gap-2 w-max sm:w-full sm:flex-wrap pb-2">
             <button
               onClick={() => {
                 setSelectedState("");
                 setCurrentPage(1);
               }}
-              className={`flex-shrink-0 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all ${
+              className={`shrink-0 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all ${
                 selectedState === ""
                   ? "bg-[#1e2259] text-white"
                   : "bg-gray-100 text-gray-600 hover:bg-gray-200"
@@ -316,7 +387,7 @@ const MbbsIndiaPage: React.FC = () => {
                   setSelectedState(state.name);
                   setCurrentPage(1);
                 }}
-                className={`flex-shrink-0 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all ${
+                className={`shrink-0 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all ${
                   selectedState === state.name
                     ? "bg-[#1e2259] text-white"
                     : "bg-gray-100 text-gray-600 hover:bg-gray-200"
