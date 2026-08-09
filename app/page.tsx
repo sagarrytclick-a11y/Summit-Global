@@ -6,11 +6,8 @@ import ProgressInNumbers from "@/components/ProgressInNumbers";
 import ServicesSection from "@/components/ServicesSection";
 import TopMedicalCollegesSection from "@/components/TopMedicalCollegesSection";
 import TargetSectorsSection from "@/components/TargetSectorsSection";
-import AwardsAchievementsSection from "@/components/AwardsAchievementsSection";
 
-const FlagSlider = dynamic(() => import("@/components/FlagSlider"));
 const StudyAbroadSection = dynamic(() => import("@/components/StudyAbroadSection"));
-const TopCountriesSection = dynamic(() => import("@/components/TopCountriesSection"));
 const TopUniversitiesSection = dynamic(() => import("@/components/TopUniversitiesSection"));
 const TestimonialSection = dynamic(() => import("@/components/TestimonialSection"));
 const BlogSection = dynamic(() => import("@/components/BlogSection"));

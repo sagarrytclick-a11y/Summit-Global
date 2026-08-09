@@ -4,7 +4,6 @@
       "id": 1,
       "name": "Uttar Pradesh",
       "slug": "up",
-      "image": "https://i.pinimg.com/736x/07/f4/ab/07f4ab0f8d622bbedd6817994e3f1847.jpg",
       "description": "Premier Hub for MD/MS in India with over 4300+ PG seats across Government and Private Institutions.",
       "colleges": [
         {
@@ -16,7 +15,6 @@
           "recognition": "NMC",
           "ranking": "#28 in India (Medical)",
           "type": "Government",
-          "image": "https://medicaldialogues.in/h-upload/2020/03/23/125794-kgmu.jpg",
           "admissionProcess": "Admission via NEET PG score followed by UP State NEET PG / MCC All India Counselling.",
           "placements": "Graduates secure senior residency and clinical roles in top healthcare systems.",
           "entranceExams": [
@@ -58,7 +56,6 @@
           "recognition": "NMC",
           "ranking": "Top 10 in India",
           "type": "Government",
-          "image": "https://ik.imagekit.io/syustaging/SYU_PREPROD/Cover_bWtMA60-rb.webp",
           "admissionProcess": "Conducted centrally via Medical Counselling Committee (MCC) based on NEET PG ranks.",
           "placements": "High selection rate into DM/MCh superspecialty courses across premium national grids.",
           "entranceExams": [
@@ -100,7 +97,6 @@
           "recognition": "NMC",
           "ranking": "Top 5 in Uttar Pradesh",
           "type": "Government",
-          "image": "https://pub-3bd144a409f940998afd367af1dcde44.r2.dev/migrated/colleges/1765992304725-fe1b0d6f-xo0qsfw9otkwnvqmbeqm.jpg",
           "admissionProcess": "State quota counseling via DGME UP & All India Quota through MCC based on NEET PG score.",
           "placements": "Excellent domestic networks across high-end medical setups and diagnostic chains.",
           "entranceExams": [
@@ -141,7 +137,6 @@
           "recognition": "NMC",
           "ranking": "Top 30 in India",
           "type": "Government",
-          "image": "https://gsvmmedicalcollege.com/wp-content/uploads/2023/11/573A5204-scaled.jpg",
           "admissionProcess": "Allocation through NEET PG score matrix via state counseling (85%) and AIQ counseling (15%).",
           "placements": "Graduates are highly preferred in large public hospitals and emergency health systems.",
           "entranceExams": [
@@ -182,7 +177,6 @@
           "recognition": "NMC",
           "ranking": "Top 40 in India",
           "type": "Government",
-          "image": "https://www.edufever.com/wp-content/uploads/2021/12/Moti-Lal-Nehru-Medical-College-Allahabad-1.webp",
           "admissionProcess": "Merit-driven allocation process based entirely on competitive scores achieved in NEET PG exam.",
           "placements": "Seamless transitions into government healthcare frameworks and private multi-specialty setups.",
           "entranceExams": [
@@ -223,7 +217,6 @@
           "recognition": "NMC",
           "ranking": "Top Private Medical Institute in North India",
           "type": "Private",
-          "image": "https://image-static.collegedunia.com/public/college_data/images/appImage/1496657473madicalbanner3980x408.jpg",
           "admissionProcess": "UP State DGME NEET PG centralized open category counseling strictly based on merit ranks.",
           "placements": "High-end corporate placement index across modern industrial healthcare networks and global fellowships.",
           "entranceExams": [
@@ -266,7 +259,6 @@
           "recognition": "NMC",
           "ranking": "Highly Rated Private Medical College in UP",
           "type": "Private",
-          "image": "https://ik.imagekit.io/syustaging/SYU_PREPROD/Campus-Image_z-M-j5c-l.webp?tr=w-3840",
           "admissionProcess": "Admissions through UP State dynamic counseling administered via DGME website based on NEET PG ranks.",
           "placements": "Excellent recognition in corporate healthcare ecosystems; alumni tracking indicates high corporate retention rates.",
           "entranceExams": [
@@ -307,7 +299,6 @@
           "recognition": "NMC",
           "ranking": "Top 3 Private Institutes with Economical Fee Matrix in UP",
           "type": "Private",
-          "image": "https://mdmsenquiry.com/wp-content/uploads/2018/07/slider1.jpg",
           "admissionProcess": "Strictly merit-driven matrix mapping through open state counseling via UP DGME NEET PG rankings.",
           "placements": "Excellent clinical practice opportunities across Western UP and corporate hospitals in Delhi NCR.",
           "entranceExams": [
@@ -348,7 +339,6 @@
           "recognition": "NMC",
           "ranking": "Top Tier Private Clinical Exposure Hub",
           "type": "Private",
-          "image": "https://marquecareer.com/wp-content/uploads/2023/08/himss.webp",
           "admissionProcess": "State centralized quota counseling management administered through dynamic state platforms via NEET PG merits.",
           "placements": "High-tier demand for clinical professionals in Lucknow division's premier healthcare facilities.",
           "entranceExams": [
@@ -386,7 +376,6 @@
       "id": 2,
       "name": "Karnataka",
       "slug": "karnataka",
-      "image": "https://i.pinimg.com/736x/5f/ac/f6/5facf668361bc29a4893363f8c0dc7e6.jpg",
       "description": "The medical education capital of India with top-tier Deemed and Private PG medical colleges.",
       "colleges": [
         {
@@ -398,7 +387,6 @@
           "recognition": "NMC",
           "ranking": "Top 15 in India",
           "type": "Government",
-          "image": "https://dfhe5ze0n4pxu.cloudfront.net/College/Image/Image-1769674662016.png",
           "admissionProcess": "Admission via NEET PG national merit rank followed by KEA state centralized or MCC all-India counselling.",
           "placements": "Graduates secure premier senior residency tracks, central institute research roles, and highly competitive corporate setups.",
           "entranceExams": [
@@ -441,7 +429,6 @@
           "recognition": "NMC",
           "ranking": "#10 in India (NIRF Medical)",
           "type": "Deemed University",
-          "image": "https://www.edufever.com/wp-content/uploads/2021/12/Kasturba-Medical-College-Manipal-1.webp",
           "admissionProcess": "Allocated centrally via the Medical Counselling Committee (MCC) based on strict NEET PG All India Quota competitive rank matching.",
           "placements": "Exceptional trajectory with strong global network retention and extensive choices in domestic healthcare setups.",
           "entranceExams": [
@@ -484,7 +471,6 @@
           "recognition": "NMC",
           "ranking": "#30 in India (NIRF Medical)",
           "type": "Private (Merit/Govt Quota)",
-          "image": "https://admissionuniverse.in/img/st.jpg",
           "admissionProcess": "Admission matching via Karnataka Examinations Authority (KEA) centralized merit counselling mapping strictly onto competitive NEET PG ranks.",
           "placements": "Highly coveted clinical skill profile graduates who secure outstanding fellowships, hospital residencies, and corporate executive medical positions.",
           "entranceExams": [
@@ -527,7 +513,6 @@
           "recognition": "NMC",
           "ranking": "Top 5 Government Colleges in Karnataka",
           "type": "Government",
-          "image": "https://thecollegesphere.com/wp-content/uploads/2025/09/mmcri-mysore.webp",
           "admissionProcess": "Allocation entirely based on competitive scoring in NEET PG through KEA state management (50%) and AIQ (50%) structures.",
           "placements": "Immediate transitions into large-scale state health grids, multi-specialty clinical operations, and public sector teaching paths.",
           "entranceExams": [
@@ -569,7 +554,6 @@
           "recognition": "NMC",
           "ranking": "#50 in India (NIRF Medical)",
           "type": "Private",
-          "image": "https://careerpaathshala.com/wp-content/uploads/2023/07/1-33.jpg",
           "admissionProcess": "Counselling and placement matrix matching orchestrated online through KEA portal relying completely on NEET PG scoring benchmarks.",
           "placements": "Highly robust domestic placement pipelines spanning premium diagnostic architectures, corporate clinics, and private super-specialty grids.",
           "entranceExams": [
@@ -609,7 +593,6 @@
       "id": 3,
       "name": "Haryana",
       "slug": "haryana",
-      "image": "https://cdn.britannica.com/53/176353-050-5B854179/Harmandir-Sahib-Amritsar-Punjab-India.jpg",
       "description": "Rising hub for medical PG with state-of-the-art infrastructure and clinical exposure.",
       "colleges": [
         {
@@ -621,7 +604,6 @@
           "recognition": "NMC",
           "ranking": "Top Government Medical Institute in Haryana",
           "type": "Government",
-          "image": "https://rmgoe.org/universities/India/images/1751178137_6860db99e2044.png",
           "admissionProcess": "Admission via NEET PG national rank followed by DMER Haryana state centralized counseling (50%) and MCC All India counseling (50%).",
           "placements": "Excellent transitions into major public healthcare networks, central clinical institutions, and top-tier private corporate grids.",
           "entranceExams": [
@@ -664,7 +646,6 @@
           "recognition": "NMC",
           "ranking": "Top Private / Deemed Medical Destination in Haryana",
           "type": "Deemed University",
-          "image": "https://careermantra.org/front_assets/images/Maharishi_Markandeshwar_Institute_of_Medical_Sciences_and_Research.jpg",
           "admissionProcess": "Allocated centrally through the Medical Counselling Committee (MCC) based entirely on competitive ranks achieved in NEET PG.",
           "placements": "Highly robust domestic placement pipeline across advanced corporate hospitals in Delhi NCR and global residency platforms.",
           "entranceExams": [
@@ -704,7 +685,6 @@
       "id": 4,
       "name": "Madhya Pradesh",
       "slug": "madhya-pradesh",
-      "image": "https://i.pinimg.com/736x/92/3a/c0/923ac067cd2e8f542190a04a80557737.jpg",
       "description": "Centrally located state offering diverse clinical experience in MD and MS specializations.",
       "colleges": [
         {
@@ -716,7 +696,6 @@
           "recognition": "NMC",
           "ranking": "#1 Medical Institute in Madhya Pradesh",
           "type": "Government",
-          "image": "https://mdmsenquiry.com/wp-content/uploads/2023/06/Mahatma-Gandhi-Memorial-Medical-College-Indore.jpg",
           "admissionProcess": "State quota allocation managed via Directorate of Medical Education (DME) MP along with All India Counseling through MCC.",
           "placements": "Outstanding recruitment trends into elite super-specialty fellowships (DM/MCh) and major central healthcare setups.",
           "entranceExams": [
@@ -759,7 +738,6 @@
           "recognition": "NMC",
           "ranking": "Top 3 Premier Institutes in Madhya Pradesh",
           "type": "Government",
-          "image": "https://mbbscouncilcdn.s3.amazonaws.com/wp-content/uploads/2017/04/Gandhi-Medical-College-Bhopal-Madhya-Pradesh.jpg",
           "admissionProcess": "Merit-driven allocation process administered via competitive scores through MP State DME counseling framework matrix.",
           "placements": "Seamless integration into government public health structures and regional private multi-specialty corporate grids.",
           "entranceExams": [
@@ -802,7 +780,6 @@
           "recognition": "NMC",
           "ranking": "Top Rated Private Medical Infrastructure Hub in MP",
           "type": "Private",
-          "image": "https://shikshamed.com/wp-content/uploads/2025/05/aurobindo-Medical-College-and-Post-Graduate-Institute.png",
           "admissionProcess": "Centralized open counseling administered by Directorate of Medical Education (DME) MP strictly mapping to NEET PG merits.",
           "placements": "Excellent corporate clinical practice matching within the Malwa region and major corporate diagnostic layouts.",
           "entranceExams": [
@@ -842,7 +819,6 @@
       "id": 5,
       "name": "Maharashtra",
       "slug": "maharashtra",
-      "image": "https://i.pinimg.com/1200x/70/36/54/70365403748b0f2d8160647ad15a945f.jpg",
       "description": "Highest number of medical PG seats in India with world-class hospital training.",
       "colleges": [
         {
@@ -854,7 +830,6 @@
           "recognition": "NMC",
           "ranking": "Top 10 in India (Government)",
           "type": "Government",
-          "image": "https://collegekaka.com/wp-content/uploads/2023/11/GRANT-MEDICAL-COLL-SIR-J.J.HOSPMUMBAI.jpg",
           "admissionProcess": "Admission via NEET PG score matrix followed by State CET Cell Maharashtra CAP rounds or All India Quota via MCC.",
           "placements": "Top-tier senior residencies, central institutional research, and major elite corporate healthcare setups globally.",
           "entranceExams": [
@@ -897,7 +872,6 @@
           "recognition": "NMC",
           "ranking": "#12 in India (NIRF Medical)",
           "type": "Government",
-          "image": "https://www.kem.edu/images/home-slide10.jpg",
           "admissionProcess": "Allocated centrally based on NEET PG ranks via MCC (50% AIQ) and State CET Cell Maharashtra (50% State Quota).",
           "placements": "Exceptional transitions into premium national fellowships and high-paying diagnostic consultant roles.",
           "entranceExams": [
@@ -939,7 +913,6 @@
           "recognition": "NMC",
           "ranking": "Top Private Deemed System in Western India",
           "type": "Deemed University",
-          "image": "https://medical.dpu.edu.in/images/infrastructure/infrastructure-new/Infrastructure-01.jpg",
           "admissionProcess": "100% centralized counseling via Medical Counselling Committee (MCC) based entirely on NEET PG AIQ merits.",
           "placements": "Excellent domestic and corporate hospital integrations with vast global alumni network reach.",
           "entranceExams": [
@@ -979,7 +952,6 @@
       "id": 6,
       "name": "Tamil Nadu",
       "slug": "tamil-nadu",
-      "image": "https://i.pinimg.com/1200x/43/b9/34/43b9346bf4225560ba4625309c32cf80.jpg",
       "description": "Excellence in healthcare and surgery with some of the oldest medical institutions in Asia.",
       "colleges": [
         {
@@ -991,7 +963,6 @@
           "recognition": "NMC",
           "ranking": "#10 in India (NIRF Medical)",
           "type": "Government",
-          "image": "https://i.ytimg.com/vi/AZ6BHMOPlEg/maxresdefault.jpg",
           "admissionProcess": "Allocation strictly through merit rank in NEET PG via TN Selection Committee (50% State Quota) and MCC (50% AIQ).",
           "placements": "Highly sought-after clinical profiles across premium national super-specialty tracks (DM/MCh) and academic roles.",
           "entranceExams": [
@@ -1034,7 +1005,6 @@
           "recognition": "NMC",
           "ranking": "#3 in India (NIRF Medical)",
           "type": "Private (Minority/Aided Trust)",
-          "image": "https://www.cmcludhiana.in/wp-content/uploads/2024/06/CMC-HOSPITAL_LUDHIANA.webp",
           "admissionProcess": "Counselling managed via TN Selection Committee mapping 50% open merit pool and minority allocations using strict NEET PG ranks.",
           "placements": "World-renowned research networks, immediate prestigious corporate alignments, and top international global research groups.",
           "entranceExams": [
@@ -1077,7 +1047,6 @@
           "recognition": "NMC",
           "ranking": "#41 in India (NIRF Medical)",
           "type": "Private (Self-Financing)",
-          "image": "https://www.psghospitals.com/wp-content/uploads/2022/07/about-banner.jpg",
           "admissionProcess": "Admissions processed online through TN State Selection Committee handling Government Quota (GQ) vs Management Quota (MQ) using NEET PG tiers.",
           "placements": "High-tier demand across corporate clinics and private super-specialty medical infrastructures throughout South India.",
           "entranceExams": [
