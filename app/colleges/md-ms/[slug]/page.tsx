@@ -37,6 +37,7 @@ interface CollegeData {
   type: string;
   recognition?: string;
   ranking?: string;
+  image?: string;
   admissionProcess?: string;
   placements?: string;
   entranceExams?: string[];
@@ -60,6 +61,7 @@ interface StateData {
   id: number;
   name: string;
   slug: string;
+  image?: string;
   description: string;
   colleges: CollegeData[];
 }
@@ -289,8 +291,17 @@ const MdMsSlugPage: React.FC = () => {
 
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div className="flex flex-col md:flex-row items-center gap-8">
-              <div className="w-24 h-24 md:w-28 md:h-28 bg-white/10 border border-white/20 rounded-2xl shadow-2xl shrink-0 flex items-center justify-center">
-                <Building2 className="text-white" size={40} />
+              <div className="w-32 h-32 md:w-40 md:h-40 bg-white rounded-2xl p-2 shadow-2xl shrink-0 overflow-hidden">
+                <img
+                  src={college.image || "/docter.png"}
+                  alt={college.name}
+                  className="w-full h-full object-cover rounded-xl"
+                  loading="eager"
+                  onError={(e) => {
+                    const target = e.target as HTMLImageElement;
+                    target.src = "/docter.png";
+                  }}
+                />
               </div>
               <div className="text-center md:text-left">
                 <div className="flex flex-wrap justify-center md:justify-start gap-3 mb-4">

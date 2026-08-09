@@ -24,6 +24,7 @@ import {
   FaClipboardCheck,
   FaStethoscope,
 } from "react-icons/fa";
+import { getVisiblePages } from "@/lib/pagination";
 
 interface CollegeData {
   id: number;
@@ -34,6 +35,7 @@ interface CollegeData {
   recognition: string;
   ranking: string;
   type: string;
+  image?: string;
   admissionProcess?: string;
 }
 
@@ -41,6 +43,7 @@ interface StateData {
   id: number;
   name: string;
   slug: string;
+  image?: string;
   description: string;
   colleges: CollegeData[];
 }
@@ -282,40 +285,97 @@ const MdMsPage: React.FC = () => {
               </div>
             </div>
 
-            <div className="hidden lg:grid grid-cols-2 gap-4">
-              {[
-                {
-                  icon: FaUniversity,
-                  label: "Govt & Private",
-                  value: "PG Colleges",
-                },
-                {
-                  icon: FaUserMd,
-                  label: "MD / MS",
-                  value: "Specializations",
-                },
-                {
-                  icon: FaClipboardCheck,
-                  label: "NEET PG",
-                  value: "Counselling Help",
-                },
-                {
-                  icon: FaStethoscope,
-                  label: `${allColleges.length}+`,
-                  value: "Listed Colleges",
-                },
-              ].map((item) => (
-                <div
-                  key={item.label}
-                  className="rounded-2xl border border-white/10 bg-white/5 p-6"
-                >
-                  <div className="w-11 h-11 rounded-xl bg-sky-500/20 text-sky-400 flex items-center justify-center mb-4">
-                    <item.icon />
+            <div className="relative mx-auto w-full max-w-md lg:max-w-none min-w-0 pb-4">
+              <div className="grid grid-cols-2 gap-3 sm:gap-4">
+                <div className="space-y-3 sm:space-y-4 min-w-0">
+                  <div className="relative rounded-2xl overflow-hidden border border-white/10 shadow-2xl h-44 sm:h-56 lg:h-64">
+                    <img
+                      src={
+                        allColleges[0]?.image ||
+                        "https://medicaldialogues.in/h-upload/2020/03/23/125794-kgmu.jpg"
+                      }
+                      alt={allColleges[0]?.name || "MD MS college"}
+                      className="w-full h-full object-cover"
+                      loading="eager"
+                    />
+                    <div className="absolute inset-0 bg-linear-to-t from-[#0b0e24]/80 via-transparent to-transparent" />
+                    <div className="absolute bottom-3 left-3 right-3">
+                      <p className="text-[10px] font-bold uppercase tracking-wider text-amber-500">
+                        Top PG
+                      </p>
+                      <p className="text-sm font-bold text-white line-clamp-1">
+                        {allColleges[0]?.name || "KGMU Lucknow"}
+                      </p>
+                    </div>
                   </div>
-                  <p className="text-lg font-black">{item.label}</p>
-                  <p className="text-sm text-blue-100/60 mt-1">{item.value}</p>
+                  <div className="relative rounded-2xl overflow-hidden border border-white/10 shadow-xl h-32 sm:h-40">
+                    <img
+                      src="/docter.png"
+                      alt="MD MS medical specialists"
+                      className="w-full h-full object-cover object-top"
+                      loading="lazy"
+                    />
+                    <div className="absolute inset-0 bg-linear-to-t from-[#0b0e24]/70 to-transparent" />
+                    <div className="absolute bottom-3 left-3">
+                      <p className="text-xs font-bold text-white">Specializations</p>
+                    </div>
+                  </div>
                 </div>
-              ))}
+
+                <div className="space-y-3 sm:space-y-4 pt-6 sm:pt-10 min-w-0">
+                  <div className="relative rounded-2xl overflow-hidden border border-white/10 shadow-xl h-32 sm:h-40">
+                    <img
+                      src={
+                        allColleges[1]?.image ||
+                        "https://www.edufever.com/wp-content/uploads/2021/12/Kasturba-Medical-College-Manipal-1.webp"
+                      }
+                      alt={allColleges[1]?.name || "Medical college"}
+                      className="w-full h-full object-cover"
+                      loading="lazy"
+                    />
+                    <div className="absolute inset-0 bg-linear-to-t from-[#0b0e24]/70 to-transparent" />
+                    <div className="absolute bottom-3 left-3">
+                      <p className="text-xs font-bold text-white line-clamp-1">
+                        {allColleges[1]?.name || "KMC Manipal"}
+                      </p>
+                    </div>
+                  </div>
+                  <div className="relative rounded-2xl overflow-hidden border border-white/10 shadow-2xl h-44 sm:h-56 lg:h-64">
+                    <img
+                      src={
+                        states[0]?.image ||
+                        "https://i.pinimg.com/736x/07/f4/ab/07f4ab0f8d622bbedd6817994e3f1847.jpg"
+                      }
+                      alt="MD MS colleges in India"
+                      className="w-full h-full object-cover"
+                      loading="lazy"
+                    />
+                    <div className="absolute inset-0 bg-linear-to-t from-[#0b0e24]/80 via-transparent to-transparent" />
+                    <div className="absolute bottom-3 left-3 right-3">
+                      <p className="text-[10px] font-bold uppercase tracking-wider text-sky-500">
+                        NEET PG
+                      </p>
+                      <p className="text-sm font-bold text-white">
+                        Govt &amp; Private
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="absolute bottom-0 left-3 z-10 bg-white text-[#0b0e24] rounded-xl px-4 py-2.5 shadow-xl flex items-center gap-2.5 border border-white/20 max-w-55">
+                <div className="w-8 h-8 rounded-lg bg-amber-500/15 flex items-center justify-center shrink-0">
+                  <FaStethoscope className="text-amber-500 text-sm" />
+                </div>
+                <div className="min-w-0">
+                  <p className="text-sm font-black leading-none truncate">
+                    {allColleges.length}+ Colleges
+                  </p>
+                  <p className="text-[10px] text-gray-500 font-medium mt-0.5">
+                    MD / MS seats
+                  </p>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -430,17 +490,22 @@ const MdMsPage: React.FC = () => {
               {currentColleges.map((college) => (
                 <div
                   key={college.id}
-                  className="bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-lg transition-shadow duration-300 flex flex-col group p-5"
+                  className="bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-xl transition-shadow duration-300 flex flex-col group"
                 >
-                  <div className="flex items-start justify-between gap-3 mb-4">
-                    <div className="w-11 h-11 rounded-xl bg-[#1e2259]/5 text-[#1e2259] flex items-center justify-center shrink-0">
-                      <FaUniversity />
-                    </div>
-                    <div className="flex flex-wrap justify-end gap-1.5">
+                  <div className="relative h-44 overflow-hidden bg-gray-100 shrink-0">
+                    <img
+                      src={college.image || "/docter.png"}
+                      alt={college.name}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      loading="lazy"
+                    />
+                    <div className="absolute top-3 left-3">
                       <span className="bg-[#1e2259] text-white text-[10px] font-bold px-2.5 py-1 rounded-md uppercase tracking-wider">
                         MD / MS
                       </span>
-                      {college.type && (
+                    </div>
+                    {college.type && (
+                      <div className="absolute top-3 right-3">
                         <span
                           className={`text-white text-[10px] font-bold px-2.5 py-1 rounded-md uppercase tracking-wider ${
                             college.type.toLowerCase() === "government"
@@ -450,45 +515,49 @@ const MdMsPage: React.FC = () => {
                         >
                           {college.type}
                         </span>
-                      )}
-                    </div>
+                      </div>
+                    )}
                   </div>
 
-                  <h3 className="text-sm font-bold text-gray-900 mb-2 line-clamp-2 leading-snug group-hover:text-sky-500 transition-colors">
-                    {college.name}
-                  </h3>
-                  <div className="flex items-center gap-1.5 text-xs text-gray-500 mb-4">
-                    <FaMapMarkerAlt className="text-gray-400" />
-                    {college.city}
-                  </div>
-
-                  <div className="mt-auto">
-                    <div className="flex items-center justify-between border-t border-gray-50 pt-3 mb-4">
-                      <span className="text-xs text-gray-400">
-                        Total Seats:{" "}
-                        <strong className="text-gray-800 ml-0.5">
-                          {college.seats || "N/A"}
-                        </strong>
-                      </span>
-                      <span className="text-xs font-semibold px-2 py-0.5 bg-gray-50 rounded text-gray-600">
-                        {college.ranking}
-                      </span>
+                  <div className="p-5 flex flex-col justify-between flex-1">
+                    <div>
+                      <h3 className="text-sm font-bold text-gray-900 mb-2 line-clamp-2 leading-snug group-hover:text-sky-500 transition-colors">
+                        {college.name}
+                      </h3>
+                      <div className="flex items-center gap-1.5 text-xs text-gray-500 mb-4">
+                        <FaMapMarkerAlt className="text-gray-400" />
+                        {college.city}
+                      </div>
                     </div>
 
-                    <Link
-                      href={`/colleges/md-ms/${college.slug}`}
-                      className="inline-flex items-center gap-2 text-[#1e2259] text-xs font-black tracking-wider uppercase group-hover:translate-x-1 transition-transform"
-                    >
-                      View Details
-                      <FaArrowRight className="text-[10px] text-sky-500" />
-                    </Link>
+                    <div className="mt-auto">
+                      <div className="flex items-center justify-between border-t border-gray-50 pt-3 mb-4">
+                        <span className="text-xs text-gray-400">
+                          Total Seats:{" "}
+                          <strong className="text-gray-800 ml-0.5">
+                            {college.seats || "N/A"}
+                          </strong>
+                        </span>
+                        <span className="text-xs font-semibold px-2 py-0.5 bg-gray-50 rounded text-gray-600">
+                          {college.ranking}
+                        </span>
+                      </div>
+
+                      <Link
+                        href={`/colleges/md-ms/${college.slug}`}
+                        className="inline-flex items-center gap-2 text-[#1e2259] text-xs font-black tracking-wider uppercase group-hover:translate-x-1 transition-transform"
+                      >
+                        View Details
+                        <FaArrowRight className="text-[10px] text-sky-500" />
+                      </Link>
+                    </div>
                   </div>
                 </div>
               ))}
             </div>
 
             {totalPages > 1 && (
-              <div className="mt-12 flex items-center justify-center gap-2">
+              <div className="mt-12 flex flex-wrap items-center justify-center gap-2">
                 <button
                   type="button"
                   onClick={() => {
@@ -500,23 +569,32 @@ const MdMsPage: React.FC = () => {
                 >
                   <FaChevronLeft className="text-xs" />
                 </button>
-                {Array.from({ length: totalPages }, (_, i) => (
-                  <button
-                    type="button"
-                    key={i + 1}
-                    onClick={() => {
-                      setCurrentPage(i + 1);
-                      window.scrollTo({ top: 400, behavior: "smooth" });
-                    }}
-                    className={`w-10 h-10 rounded-xl flex items-center justify-center text-sm font-bold transition-colors ${
-                      safePage === i + 1
-                        ? "bg-[#1e2259] text-white shadow-lg shadow-[#1e2259]/20"
-                        : "border border-gray-200 text-gray-600 hover:bg-gray-50"
-                    }`}
-                  >
-                    {i + 1}
-                  </button>
-                ))}
+                {getVisiblePages(safePage, totalPages).map((item, idx) =>
+                  item === "ellipsis" ? (
+                    <span
+                      key={`e-${idx}`}
+                      className="w-10 h-10 flex items-center justify-center text-gray-400 text-sm font-bold"
+                    >
+                      …
+                    </span>
+                  ) : (
+                    <button
+                      type="button"
+                      key={item}
+                      onClick={() => {
+                        setCurrentPage(item);
+                        window.scrollTo({ top: 400, behavior: "smooth" });
+                      }}
+                      className={`w-10 h-10 rounded-xl flex items-center justify-center text-sm font-bold transition-colors ${
+                        safePage === item
+                          ? "bg-[#1e2259] text-white shadow-lg shadow-[#1e2259]/20"
+                          : "border border-gray-200 text-gray-600 hover:bg-gray-50"
+                      }`}
+                    >
+                      {item}
+                    </button>
+                  )
+                )}
                 <button
                   type="button"
                   onClick={() => {

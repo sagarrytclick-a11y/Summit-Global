@@ -19,6 +19,7 @@ import {
   FaClipboardCheck,
 } from "react-icons/fa";
 import { dataCache, CACHE_KEYS } from "@/lib/data-cache";
+import { getVisiblePages } from "@/lib/pagination";
 
 interface CollegeData {
   id: number;
@@ -468,7 +469,7 @@ const MbbsIndiaPage: React.FC = () => {
 
             {/* Pagination */}
             {totalPages > 1 && (
-              <div className="mt-10 flex items-center justify-center gap-2">
+              <div className="mt-10 flex flex-wrap items-center justify-center gap-2">
                 <button
                   onClick={() => {
                     setCurrentPage(currentPage - 1);
@@ -479,22 +480,31 @@ const MbbsIndiaPage: React.FC = () => {
                 >
                   <FaChevronLeft className="text-xs" />
                 </button>
-                {Array.from({ length: totalPages }, (_, i) => (
-                  <button
-                    key={i + 1}
-                    onClick={() => {
-                      setCurrentPage(i + 1);
-                      window.scrollTo({ top: 400, behavior: "smooth" });
-                    }}
-                    className={`w-10 h-10 rounded-lg flex items-center justify-center text-sm font-semibold transition-all ${
-                      currentPage === i + 1
-                        ? "bg-[#1e2259] text-white"
-                        : "border border-gray-200 text-gray-600 hover:bg-gray-50"
-                    }`}
-                  >
-                    {i + 1}
-                  </button>
-                ))}
+                {getVisiblePages(currentPage, totalPages).map((item, idx) =>
+                  item === "ellipsis" ? (
+                    <span
+                      key={`e-${idx}`}
+                      className="w-10 h-10 flex items-center justify-center text-gray-400 text-sm font-bold"
+                    >
+                      …
+                    </span>
+                  ) : (
+                    <button
+                      key={item}
+                      onClick={() => {
+                        setCurrentPage(item);
+                        window.scrollTo({ top: 400, behavior: "smooth" });
+                      }}
+                      className={`w-10 h-10 rounded-lg flex items-center justify-center text-sm font-semibold transition-all ${
+                        currentPage === item
+                          ? "bg-[#1e2259] text-white"
+                          : "border border-gray-200 text-gray-600 hover:bg-gray-50"
+                      }`}
+                    >
+                      {item}
+                    </button>
+                  )
+                )}
                 <button
                   onClick={() => {
                     setCurrentPage(currentPage + 1);
