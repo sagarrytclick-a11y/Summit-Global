@@ -15,8 +15,9 @@ interface LayoutWrapperProps {
 export default function LayoutWrapper({ children }: LayoutWrapperProps) {
   const pathname = usePathname();
   const isAdminRoute = pathname?.startsWith('/admin');
+  const isPausedHome = pathname === '/';
 
-  if (isAdminRoute) {
+  if (isAdminRoute || isPausedHome) {
     return <>{children}</>;
   }
 
