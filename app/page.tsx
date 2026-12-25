@@ -1,4 +1,19 @@
 import type { Metadata } from "next";
+import dynamic from "next/dynamic";
+import HeroSection from "@/components/HeroSection";
+import WhoWeAre from "@/components/WhoWeAre";
+import ProgressInNumbers from "@/components/ProgressInNumbers";
+import ServicesSection from "@/components/ServicesSection";
+import TopMedicalCollegesSection from "@/components/TopMedicalCollegesSection";
+import TargetSectorsSection from "@/components/TargetSectorsSection";
+
+const StudyAbroadSection = dynamic(() => import("@/components/StudyAbroadSection"));
+const TopUniversitiesSection = dynamic(() => import("@/components/TopUniversitiesSection"));
+const TestimonialSection = dynamic(() => import("@/components/TestimonialSection"));
+const BlogSection = dynamic(() => import("@/components/BlogSection"));
+const CampusDiarySection = dynamic(() => import("@/components/CampusDiarySection"));
+const FAQSection = dynamic(() => import("@/components/FAQSection"));
+const PopupModal = dynamic(() => import("@/components/PopupModal"));
 
 export const metadata: Metadata = {
   title: "Summit Global Foundation | Top MBBS Admission Consultants in Noida",
@@ -15,23 +30,31 @@ export const metadata: Metadata = {
   },
 };
 
-const Home = () => {
-  return (
-    <main
-      className="flex min-h-[100dvh] w-full items-center justify-center bg-white px-4 text-center text-black"
-      style={{
-        fontFamily:
-          "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
-      }}
-    >
-      <h1 className="text-[20px] font-normal leading-snug tracking-[-0.01em] sm:text-[26px] md:text-[30px]">
-        This deployment is temporarily paused
-      </h1>
-      <p className="absolute bottom-5 left-0 right-0 px-4 text-center text-[12px] font-normal tracking-[0.01em] text-[#666666] sm:bottom-8 sm:text-[13px]">
-        bom1::jwd7w-1797845197214-60c3b84351ab
-      </p>
-    </main>
-  );
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://summitglobalfoundation.com" },
+  ],
 };
 
-export default Home;
+export default function Home() {
+  return (
+    <div className="flex flex-col min-h-screen">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <HeroSection />
+      <WhoWeAre />
+      <TopMedicalCollegesSection />
+      <StudyAbroadSection />
+      <ProgressInNumbers />
+      <ServicesSection />
+      <TargetSectorsSection />
+      <TopUniversitiesSection />
+      <TestimonialSection />
+      <BlogSection />
+      <CampusDiarySection />
+      <FAQSection />
+      <PopupModal />
+    </div>
+  );
+}
